@@ -1,7 +1,6 @@
 -- =========================================================================
---  MEOW ULTIMATE FREE EDITION - FULL OPEN SOURCE (SERVER AUTH + FEATURES)
---  Server URL, Login UI, Menu UI, and 3D/Long-Range ESP are 100% open.
---  Edit MeowClientConfig.ConnectionURL & PublicModulus to change server.
+--  VIP FIREWALL - FULL OPEN SOURCE (PANEL KEY AUTH + FEATURES)
+--  Panel is configured in VIPLicenseConfig (url / game / secret).
 -- =========================================================================
 
 local function assert(value, message)
@@ -13,24 +12,23 @@ end
 local MeowDebug = nil
 local MeowOnlineCrypto, MeowOnlineHash, MeowOnlineYield
 local MeowClientConfig = {
-    ConnectionURL = "https://key-authentication.in/Universal/api/lua/v1/connect.php?id=2fd48aed625c788d9666f3e45aad33ff",
+    ConnectionURL = "https://zakpubg.skin/connect",
     Version = "11.0.0",
     Edition = "free",
     Delivery = "local",
-    Rebrand = "Wall-Hack",
-    PublicModulus = "8efd6cf4551e205f78eeabc1409fb9b6af5e3366cc480a2c53045d299d1c94527b241404845bda296fc264f563d6abafd17e1f6d564e0671f9efea93e483948296ad30f7de402ec5a0ba582d7d2f69e31bc22365cbb7cb45ef4eef46f4b4030c3105b35799064d5d1b05cc22c55283a0975cd12f078d82394b0f86e5268f8d245bb835a461c5b1299622f2c83eda6f61de87b498dbdf623d82abe8b0f17549b2a69ab97b64ca4618204f222d0be7de15f6640119d1b28e3d44946bfef2b41c2a21efdfe181a220bd7d8b7370602eee9e7674ae79e1e40becf8eab5dde5555e7397c96d80de4a5d3612a18ac8ae94a90fd06437d180af4f3aa21bd69015e6d02ad7c493769be479d5d934102e90cd6d4ed6bb0c7b69daef894d930038cac0439d60449148f28c02873cf83cdf8823d458589681ab4d78ebc29b454930fea95d39ea24ad2ed15c5f8028f55952dd82624801717162b4811b98a3fe94841b0da524afb6e0e914c2af2698f1bddecf32819a11c10ac9f15db0de80c4558c973c21ad",
+    Rebrand = "VIP FIREWALL",
     AutoLogin = false,
     VerifyServerLocalBuild = false,
     DownloadedRelease = nil,
 }
 local MeowPack = {
-    Id = MeowClientConfig.ConnectionURL:match("[?&]id=([a-f0-9]+)"),
+    Id = "76b4036483fd57e3b760794b0da90db9",
     Edition = MeowClientConfig.Edition,
     Delivery = MeowClientConfig.Delivery,
     Rebrand = MeowClientConfig.Rebrand,
     Product = "PAK-FILE",
     Diagnostic = false,
-    ConnectionURL = MeowClientConfig.ConnectionURL .. "&v=".. MeowClientConfig.Version,
+    ConnectionURL = MeowClientConfig.ConnectionURL,
     ProtectedBuild = "d173cab4590dafc7afe677d71bf2d49e",
 }
 local MeowBuild = (function()
@@ -216,7 +214,7 @@ local embeddedLogin = (function()
         end
         return condition
     end
-    local existing = _G.AdityaOrgLogin if existing and existing.Version == ("UniversalLogin.MeowUI.12.SCOPED-STORAGE:".. MeowPack.Id .. ":".. MeowPack.Edition .. ":".. MeowPack.Delivery .. ":".. (MeowPack.Rebrand or "WALL-HACK").. ":".. (MeowPack.Product or "PAK-FILE").. ":".. (MeowPack.ProtectedBuild or "").. ":".. tostring(MeowPack.Diagnostic == true))and not existing.Stopped then
+    local existing = _G.AdityaOrgLogin if existing and existing.Version == ("VIPFirewall.Panel.1:".. MeowPack.Id .. ":".. MeowPack.Edition .. ":".. MeowPack.Delivery .. ":".. (MeowPack.Rebrand or "WALL-HACK").. ":".. (MeowPack.Product or "PAK-FILE").. ":".. (MeowPack.ProtectedBuild or "").. ":".. tostring(MeowPack.Diagnostic == true))and not existing.Stopped then
         if existing.SetBuildInfo then
             existing.SetBuildInfo(MeowBuild)
         end
@@ -230,7 +228,7 @@ local embeddedLogin = (function()
     end
     _G.LunarLoginRuntime = nil
     local API = {
-        Version = "UniversalLogin.MeowUI.12.SCOPED-STORAGE:".. MeowPack.Id .. ":".. MeowPack.Edition .. ":".. MeowPack.Delivery .. ":".. (MeowPack.Rebrand or "WALL-HACK").. ":".. (MeowPack.Product or "PAK-FILE").. ":".. (MeowPack.ProtectedBuild or "").. ":".. tostring(MeowPack.Diagnostic == true),
+        Version = "VIPFirewall.Panel.1:".. MeowPack.Id .. ":".. MeowPack.Edition .. ":".. MeowPack.Delivery .. ":".. (MeowPack.Rebrand or "WALL-HACK").. ":".. (MeowPack.Product or "PAK-FILE").. ":".. (MeowPack.ProtectedBuild or "").. ":".. tostring(MeowPack.Diagnostic == true),
         Started = false,
         Stopped = false,
         PendingTimer = false,
@@ -306,19 +304,15 @@ local embeddedLogin = (function()
         return ok, ok and nil or reason, atomic
     end
     local g_adityaorg_ESPLoadedSettingsPath = nil do
-        local MasterLicenseConfig = {
-            url = MeowPack.ConnectionURL .. "&action=login",
-            rebrand = MeowClientConfig.Rebrand,
-            product = "PAK-FILE",
-            version = "1.0.0",
-            timeout = 30,
-            packId = MeowPack.Id,
-            edition = MeowPack.Edition,
-            delivery = MeowPack.Delivery,
-            publicModulus = MeowClientConfig.PublicModulus,
-            game = "PAK-FILE",
-            secret = "UNIVERSAL-PUBLIC-SCOPE-V1",
+        local licenseScope
+        local VIPLicenseConfig = {
+            url = 'https://zakpubg.skin/connect', game = 'BGMI',
+            -- Faster verification + resilient retries for weak/VPN networks.
+            timeout = 18, retryCount = 3, retryDelay = 0.6, clockSkew = 120, expiryPath = nil,
+            manualExpiry = "2026-12-31 23:59:59", tamperTolerance = 5,
+            secret = 'ZAKPUBGSKIN',
         }
+        local MasterLicenseConfig = VIPLicenseConfig
         local UniversalCrypto = (function()
             local M = {}
             local floor = math.floor
@@ -861,456 +855,526 @@ local embeddedLogin = (function()
                     name_uuid = name_uuid,
                 }
             end)()
-            local CreateAuth = function(P, cfg, deps)
-                local A = {}
-                local pending, generation, allowed = nil, 0, false
-                local expiresAt, deadline, lastClock, lastWorld, serverNow
-                local phase, message = "locked", "Enter your key to sign in."
-                local errorCode
-                local startFn, stopFn, payloadStarted, restartRequired
-                local verify, admissionToken, admissionClaims, policyAt, policyPending, policyStarted
-                local networkRetries = 0
-                local function clock()
-                    local ok, t, w = pcall(deps.clock)if ok and type(t)== "number" and t == t and t >= 0 and t < math.huge and w ~= nil then
-                        return t, w
-                    end
+            local SESSION_KEY = "__VIPLicenseSessionV1"
+            local function loadSession(scope)
+                local t = rawget(_G, SESSION_KEY)
+                if type(t) == "table" and t.authorized == true and t.scope == scope then
+                    return t
                 end
-                local function notify(text, state, code)
-                    message, phase, errorCode = text, state, code if deps.status then
-                        pcall(deps.status, text, state, code)
-                    end
+            end
+            local function saveSession(scope, expiresAt, token)
+                rawset(_G, SESSION_KEY, {authorized = true, expiresAt = expiresAt, scope = scope, token = token})
+            end
+            local function clearSession()
+                rawset(_G, SESSION_KEY, nil)
+            end
+            local CreateLocalExpiry = function(cfg)
+                local E = {}
+                local expiredText = "Key Expired.. Contact Your Seller For Renewal."
+                local tamperText = "Don't be over smart"
+                local blockedMessage, blockedPhase
+                local function finite(n)
+                    return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
                 end
-                local function revoke(text, state, code)
-                    if state == "retry" then
-                        networkRetries = networkRetries + 1 if networkRetries > 3 then
-                            state, text = "denied", "Connection checks failed. Please sign in again when your connection is stable."
-                        end
+                local function parse(text)
+                    if type(text) ~= "string" then
+                        return nil
                     end
-                    generation = generation + 1 if pending and pending.request and deps.cancel then
-                        pcall(deps.cancel, pending.request)
+                    local y, m, d, h, n, s = text:match("^(%d%d%d%d)%-(%d%d)%-(%d%d) (%d%d):(%d%d):(%d%d)$")
+                    y, m, d, h, n, s = tonumber(y), tonumber(m), tonumber(d), tonumber(h), tonumber(n), tonumber(s)
+                    if not y or not m or not d or not h or not n or not s or y < 1970 or y > 9999 or m < 1 or m > 12 or h > 23 or n > 59 or s > 59 then
+                        return nil
                     end
-                    pending = nil allowed = false deadline = nil expiresAt = nil admissionToken = nil admissionClaims = nil policyPending = false rawset(_G, "__LunarLicenseSessionV7", nil)if payloadStarted then
-                        payloadStarted = false if stopFn then
-                            local ok, res = pcall(stopFn)if not ok or res == false then
-                                restartRequired = true
-                            end
-                        end
+                    local leap = y % 4 == 0 and (y % 100 ~= 0 or y % 400 == 0)
+                    local months = {31, leap and 29 or 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31}
+                    if d < 1 or d > months[m] then
+                        return nil
                     end
-                    notify(text or "Sign in required.", state or "locked", code)
+                    local prior = y - 1
+                    local days = 365 * (y - 1970) + math.floor(prior / 4) - math.floor(1969 / 4)
+                        - math.floor(prior / 100) + math.floor(1969 / 100)
+                        + math.floor(prior / 400) - math.floor(1969 / 400)
+                    for i = 1, m - 1 do
+                        days = days + months[i]
+                    end
+                    return (days + d - 1) * 86400 + h * 3600 + n * 60 + s - 6 * 3600
                 end
-                local function current()
-                    if not allowed then
-                        return false
-                    end
-                    local t, w = clock()if t and w == lastWorld and t >= deadline then
-                        revoke("Your license has expired. Contact your seller.", "denied", "LICENSE_EXPIRED")return false
-                    end
-                    if not t or w ~= lastWorld or t < lastClock then
-                        revoke("Session expired or clock context changed. Sign in again.", "locked")return false
-                    end
-                    lastClock = t return true
+                local configured = type(cfg.manualExpiry) == "string" and cfg.manualExpiry:match("^%s*(.-)%s*$") or cfg.manualExpiry
+                local expiry = parse(configured)
+                local skew = cfg.clockSkew or 120
+                if configured ~= nil and configured ~= "" and not expiry then
+                    blockedMessage, blockedPhase = "Invalid local expiry date. Use YYYY-MM-DD HH:MM:SS.", "error"
                 end
-                local function ensureVerifier()
-                    if not verify then
-                        verify = UniversalCrypto.rsaVerifier(cfg.publicModulus)
+                local function block(message, phase)
+                    if not blockedMessage then
+                        blockedMessage, blockedPhase = message, phase
                     end
-                    return verify
+                    return false, blockedMessage, blockedPhase
                 end
-                local function signed(raw, typ)
-                    assert(type(raw)== "string" and #raw <= 16384, "Response size invalid")
-                    local envelope = UniversalCrypto.flatJSON(raw)
-                    local count = 0 for _ in pairs(envelope)do
-                        count = count + 1
-                    end
-                    assert(count == 1 and type(envelope.token)== "string", "Invalid server response")return UniversalCrypto.claims(envelope.token, typ, ensureVerifier()), envelope.token
+                function E.Status()
+                    return not blockedMessage, blockedMessage, blockedPhase
                 end
-                local entryClosedCodes = {
-                    LUA_DISABLED = true,
-                    LUA_DELETED = true,
-                    LUA_NOT_FOUND = true,
-                    LUA_UNAVAILABLE = true,
-                    LUA_VERSION_CHANGED = true,
-                    LUA_FILE_UNAVAILABLE = true,
-                    LUA_PROTECTED_BUILD_UNAVAILABLE = true,
-                    LUA_PROTECTION_IMPORT_IDENTITY = true,
-                    LUA_PROTECTION_KEY_MISSING = true,
-                }
-                local rejectedKeyCodes = {
-                    KEY_INVALID = true,
-                    KEY_BLOCKED = true,
-                    KEY_DELETED = true,
-                    LICENSE_EXPIRED = true,
-                    NOT_AUTHORIZED = true,
-                    ISSUER_BLOCKED = true,
-                    KEY_DIFFERENT_RESELLER = true,
-                    DEVICE_LIMIT_REACHED = true,
-                    FREE_KEY_ONLY = true,
-                    PAID_KEY_ONLY = true,
-                    INVALID_TOKEN = true,
-                }
-                local errors = {
-                    LUA_DISABLED = "Server closed. This Lua has been disabled by the owner.",
-                    LUA_DELETED = "This Lua has been permanently closed by the server. Contact your seller.",
-                    LUA_NOT_FOUND = "This Lua has been permanently closed or removed from the server.",
-                    LUA_VERSION_CHANGED = "This Lua version is closed. Get the latest Lua from your seller.",
-                    LUA_UNAVAILABLE = "Server closed. This Lua is unavailable.",
-                    LUA_FILE_UNAVAILABLE = "Online Lua is not published. Contact your seller.",
-                    KEY_INVALID = "This key is incorrect or has been deleted. Contact your seller.",
-                    LUA_PROTECTED_BUILD_UNAVAILABLE = "This protected Lua build is unavailable. Get the current file from your seller.",
-                    LUA_PROTECTION_IMPORT_IDENTITY = "This protected package does not match the server. Download a fresh file from the panel.",
-                    LUA_PROTECTION_KEY_MISSING = "Lua protection storage is unavailable. Contact the panel owner.",
-                    KEY_BLOCKED = "This key has been blocked. Contact your seller.",
-                    KEY_DELETED = "This key has been deleted. Contact your seller.",
-                    ISSUER_BLOCKED = "Your seller account is unavailable. Contact your seller.",
-                    KEY_DIFFERENT_RESELLER = "This key is valid for a different reseller.",
-                    INVALID_TOKEN = "Your login session has expired or is invalid. Sign in again.",
-                    FREE_LOCAL_ONLY = "Free keys use local Lua only. No online upload is required.",
-                    FREE_KEY_ONLY = "This key is valid only for Free Lua.",
-                    PAID_KEY_ONLY = "This key is valid only for Paid Lua.",
-                    LUA_KEY_REQUIRED = "Create a Lua key in this panel.",
-                    LUA_CHANGED_RETRY = "Lua was updated. Sign in again.",
-                    LUA_SERVICE_UNAVAILABLE = "Lua service unavailable. Contact your seller.",
-                    FREE_PAK_KEY_ONLY = "This key is valid only for Free PAKs. Use a Paid key for this PAK.",
-                    PAID_PAK_KEY_ONLY = "This key is valid only for Paid PAKs. Use a Free key for this PAK.",
-                    PAK_INTEGRITY_MISMATCH = "PAK SHA256 does not match the registered release.",
-                    PAK_UNAVAILABLE = "This PAK profile is paused or unavailable.",
-                    LUA_RELEASE_UNAVAILABLE = "Online Lua is not published yet. Contact the owner.",
-                    LUA_RELEASE_CHANGED = "Lua was updated. Sign in again to get the latest release.",
-                    WRONG_PRODUCT = "This key belongs to another product.",
-                    PRODUCT_KEY_REQUIRED = "Generate a Universal product key in the panel.",
-                    DEVICE_LIMIT_REACHED = "Maximum devices reached.",
-                    NOT_AUTHORIZED = "Key is invalid, blocked, or unavailable.",
-                    LICENSE_EXPIRED = "Your license has expired.",
-                    CLIENT_VERSION_REJECTED = "Update this Lua file to the accepted version.",
-                    ISSUER_PRODUCT_REVOKED = "Issuer product access has been removed.",
-                    PRODUCT_UNAVAILABLE = "This product is unavailable.",
-                    RATE_LIMITED = "Too many requests. Wait one minute and retry.",
-                    AUTH_UNAVAILABLE = "Authentication server unavailable.",
-                    INVALID_REQUEST = "Login request expired or invalid. Please retry.",
-                    HTTPS_REQUIRED = "Secure connection required.",
-                }
-                local function signedBranding(claims)
-                    local result = {}for field, limit in pairs({telegram_label = 64, powered_by = 96, product_text = 96})do
-                        local encoded = claims[field .. "_b64"]if not(type(encoded)== "string" and #encoded > 0 and #encoded <= 256)then
-                            error("Server branding missing")
-                        end
-                        local value = UniversalCrypto.b64(encoded)if not(type(value)== "string" and #value > 0 and #value <= limit and not value:find("[%z\001-\031\127]"))then
-                            error("Server branding invalid")
-                        end
-                        result[field]= value
-                    end
-                    if claims.footer_template_b64 ~= nil then
-                        local value = UniversalCrypto.b64(claims.footer_template_b64)
-                        local _, count = value:gsub("{username}", "")if #value > 192 or count ~= 1 or value:find("[%z\001-\031\127]")then
-                            error("Server footer invalid")
-                        end
-                        result.footer_template = value
-                    end
-                    return result
+                function E.MarkTampered()
+                    return block(tamperText, "tampered")
                 end
-                local function responseError(raw)
-                    local statusOK, status = pcall(signed, raw, "lua-status+jwt")
-                    local wallOK, wall = pcall(deps.wall)if statusOK and wallOK and type(wall)== "number" and status.iss == "meow-lua-v1" and status.aud == "lua-policy-v1" and status.pack_id == cfg.packId and type(status.iat)== "number" and type(status.exp)== "number" and status.iat <= wall + 120 and status.exp > wall and status.exp - status.iat == 90 and status.allowed == 0 then
-                        local good, text = pcall(UniversalCrypto.b64, status.message_b64)if good and type(text)== "string" and #text > 0 and #text <= 2000 and not text:find("[%z\001-\008\011\012\014-\031\127]")then
-                            if text == "This Lua is unavailable. Please contact your seller." or text == "This Lua is unavailable. Contact your seller." then
-                                text = errors[status.code]or text
-                            end
-                            return text, not rejectedKeyCodes[status.code], status.code
-                        end
-                    end
-                    local ok, r = pcall(UniversalCrypto.flatJSON, raw)if not ok or type(r)~= "table" then
-                        ok, r = pcall(function()
-                            return require("common.json_util").decode(raw)
-                        end)
-                    end
-                    if ok and type(r)== "table" and errors[r.code]then
-                        local message = errors[r.code]if type(r.message)== "string" and r.message ~= r.code and #r.message > 0 and #r.message <= 2000 and not r.message:find("[%z\001-\008\011\012\014-\031\127]")then
-                            message = r.message
-                        end
-                        return message, entryClosedCodes[r.code]== true, r.code
-                    end
-                    return "Server request failed. Check connection or panel setup."
+                function E.GetExpiry()
+                    return expiry
                 end
-                local function validPending(id)
-                    if not pending or pending.id ~= id or generation ~= id then
-                        return false
+                function E.Accept(server, now, world, phone, rtt)
+                    if blockedMessage then
+                        return E.Status()
                     end
-                    local t, w = clock()if not t or w ~= pending.world or t < pending.started or t >= pending.timeoutAt then
-                        revoke("Login timed out or context changed. Please retry.", "error")return false
+                    if not finite(server) or not finite(now) or now < 0 or world == nil
+                        or not finite(rtt) or rtt < 0 or not finite(phone) then
+                        return block("Clock verification unavailable.", "error")
                     end
-                    return t, w
-                end
-                local function brandingAvailable()
-                    if type(signedBranding)~= "function" or type(deps.branding)~= "function" or type(deps.brandingReady)~= "function" then
-                        return false
+                    if math.abs(phone - server) > skew + rtt then
+                        return E.MarkTampered()
                     end
-                    local ok, ready = pcall(deps.brandingReady)return ok and ready == true
-                end
-                function A.Login(key)
-                    if not brandingAvailable()then
-                        revoke("Required channel/branding module unavailable.", "disabled")
-                        return false
-                    end
-                    if pending or current()or restartRequired then
-                        return false
-                    end
-                    if type(key)~= "string" then
-                        key = ""
-                    end
-                    key = key:match("^%s*(.-)%s*$")if #key == 0 or #key > 191 or key:find("[%c]")then
-                        notify("Enter a valid key (maximum 191 bytes).", "denied")return false
-                    end
-                    local t, w = clock()if not t then
-                        notify("Clock unavailable.", "error")return false
-                    end
-                    local good, device = pcall(deps.serial, key)if not good or type(device)~= "string" or #device ~= 64 or device:find("[^a-f0-9]")then
-                        notify("Device identity could not be saved. Check game storage.", "error")return false
-                    end
-                    generation = generation + 1
-                    local id = generation pending = {
-                        id = id,
-                        started = t,
-                        world = w,
-                        timeoutAt = t + cfg.timeout,
-                        device = device,
-                        key = key,
-                    }notify("Connecting securely...", "pending")
-                    local function protected(fn)
-                        return function(...)
-                            local ok, why = pcall(fn, ...)if not ok and generation == id then
-                                revoke("Server response could not be processed. Please retry.", "error")
-                            end
-                        end
-                    end
-                    local function challenged(success, raw)
-                        local received = validPending(id)if not received then
-                            return
-                        end
-                        if success ~= true then
-                            local text, blocked, code = responseError(raw)revoke(text, blocked and "disabled" or "denied", code)return
-                        end
-                        local ok, c, challenge = pcall(signed, raw, "universal-challenge+jwt")
-                        local wallOK, wall = pcall(deps.wall)if not ok then
-                            local text, blocked, code = responseError(raw)if text == "Server request failed. Check connection or panel setup." then
-                                text = "Server signature or challenge invalid."
-                            end
-                            revoke(text, blocked and "disabled" or "denied", code)return
-                        end
-                        if not wallOK or type(wall)~= "number" or type(c.iat)~= "number" or type(c.exp)~= "number" or math.abs(wall - c.iat)> 120 or c.exp <= wall or c.iss ~= "universal-v1" or c.aud ~= "universal-challenge-v1" or c.rebrand ~= cfg.rebrand or c.product ~= cfg.product or type(c.iat)~= "number" or c.iat % 1~= 0 or type(c.exp)~= "number" or c.exp - c.iat ~= 90 or c.branding_contract ~= 2 or type(c.nonce)~= "string" or #c.nonce ~= 64 or c.nonce:find("[^a-f0-9]")then
-                            revoke("Challenge binding invalid.", "error")return
-                        end
-                        local json = require("common.json_util")if c.pack_id ~= nil and c.pack_id ~= (cfg.packId or "local-paid")then
-                            revoke("Challenge PAK profile mismatch.", "error")return
-                        end
-                        local requestData = {
-                            protocol = 1,
-                            branding_contract = 2,
-                            rebrand = cfg.rebrand,
-                            product = cfg.product,
-                            key = key,
-                            device_id = device,
-                            nonce = c.nonce,
-                            timestamp = c.iat,
-                            client_version = cfg.version,
-                            challenge = challenge,
-                            pack_id = cfg.packId or "local-paid",
-                        }if c.pak_sha256 ~= nil and c.pak_sha256 ~= "" then
-                            if type(c.pak_sha256)~= "string" or #c.pak_sha256 ~= 64 or c.pak_sha256:find("[^a-f0-9]")then
-                                revoke("Invalid signed PAK hash.", "error")return
-                            end
-                            notify("Checking PAK integrity...", "pending")
-                            local hashOK, digest = pcall(deps.pakHash)if not hashOK or digest ~= c.pak_sha256 then
-                                revoke("PAK SHA256 mismatch or PAK file unreadable. Install the correct PAK.", "denied")return
-                            end
-                            requestData.pak_sha256 = digest
-                        end
-                        local body = json.encode(requestData)if type(body)~= "string" or #body > 8192 then
-                            revoke("Login request could not be encoded.", "error")return
-                        end
-                        local function admitted(success2, raw2)
-                            local now, world = validPending(id)if not now then
-                                return
-                            end
-                            if success2 ~= true then
-                                local text, blocked, code = responseError(raw2)revoke(text, blocked and "disabled" or "denied", code)return
-                            end
-                            local valid, claims, signedAdmission = pcall(signed, raw2, "universal-license+jwt")
-                            local wallOK2, wall2 = pcall(deps.wall)if not valid then
-                                local text, blocked, code = responseError(raw2)if text == "Server request failed. Check connection or panel setup." then
-                                    text = "Server signature or response invalid."
-                                end
-                                revoke(text, blocked and "disabled" or "denied", code)return
-                            end
-                            if not wallOK2 or type(wall2)~= "number" or claims.iss ~= "universal-v1" or claims.aud ~= "universal-license-v1" or claims.protocol ~= 1 or claims.rebrand ~= cfg.rebrand or claims.product ~= cfg.product or claims.client_version ~= cfg.version or claims.device_id ~= device or claims.nonce ~= c.nonce or claims.request_hash ~= UniversalCrypto.sha256(body)or type(claims.sub)~= "string" or #claims.sub == 0 or #claims.sub > 191 or type(claims.iat)~= "number" or type(claims.exp)~= "number" or type(claims.license_exp)~= "number" or claims.iat % 1~= 0 or claims.exp % 1~= 0 or claims.license_exp % 1~= 0 or claims.iat < c.iat - 5 or claims.iat > c.exp or claims.exp <= claims.iat or claims.exp - claims.iat > 300 or claims.license_exp < claims.exp or claims.exp <= wall2 or claims.license_exp <= wall2 or claims.license_exp - claims.iat > 3153600000 then
-                                revoke("Signed login claims do not match this request.", "denied")return
-                            end
-                            if claims.pack_id ~= (cfg.packId or "local-paid")or claims.lua_edition ~= (cfg.edition or "paid")or claims.lua_delivery ~= (cfg.delivery or "local")or(MeowClientConfig.DownloadedRelease and(claims.lua_release ~= MeowClientConfig.DownloadedRelease.lua_release or claims.lua_sha256 ~= MeowClientConfig.DownloadedRelease.lua_sha256))or(MeowClientConfig.DownloadedRelease and(claims.lua_release ~= MeowClientConfig.DownloadedRelease.lua_release or claims.lua_sha256 ~= MeowClientConfig.DownloadedRelease.lua_sha256))then
-                                revoke("Signed PAK profile does not match this Lua.", "denied")return
-                            end
-                            if claims.lua_delivery == "online" and(type(claims.lua_release)~= "string" or #claims.lua_release ~= 32 or claims.lua_release:find("[^a-f0-9]")or type(claims.lua_sha256)~= "string" or #claims.lua_sha256 ~= 64 or claims.lua_sha256:find("[^a-f0-9]")or type(claims.lua_size)~= "number" or claims.lua_size % 1~= 0 or claims.lua_size < 1 or claims.lua_size > 5308416)then
-                                revoke("Invalid signed online release.", "denied")return
-                            end
-                            if type(claims.session_token)~= "string" or #claims.session_token < 32 or #claims.session_token > 4096 then
-                                revoke("Session policy token missing. Update the server.", "error")return
-                            end
-                            local elapsed = now - pending.started if claims.exp <= c.iat + elapsed or claims.license_exp <= c.iat + elapsed then
-                                revoke("License expired.", "denied")return
-                            end
-                            if claims.branding_v ~= 1 or type(claims.display_name_b64)~= "string" or #claims.display_name_b64 > 256 or type(claims.channel_link)~= "string" or #claims.channel_link > 255 then
-                                revoke("Panel branding unavailable. Update the website source.", "error")return
-                            end
-                            local nameOK, issuerName = pcall(UniversalCrypto.b64, claims.display_name_b64)
-                            local channel = claims.channel_link
-                            local channelPath = channel:match("^https://t%.me/(.+)$")
-                            local channelOK = channel == "" or(channelPath and(channelPath:match("^[A-Za-z0-9_]+$")or channelPath:match("^%+[A-Za-z0-9_-]+$")or channelPath:match("^joinchat/[A-Za-z0-9_-]+$")))if not nameOK or type(issuerName)~= "string" or #issuerName == 0 or #issuerName > 192 or issuerName:find("[%z\001-\031\127]")or not channelOK then
-                                revoke("Invalid signed account branding.", "error")return
-                            end
-                            local brandingOK, branding = pcall(signedBranding, claims)if not brandingOK then
-                                revoke("Server branding unavailable. Update the website source.", "error")return
-                            end
-                            if deps.branding then
-                                deps.branding(issuerName, channel, branding)
-                            end
-                            pending = nil allowed = true expiresAt = claims.license_exp admissionToken = signedAdmission admissionClaims = claims policyAt = now + 120 deadline = now + (claims.license_exp - math.max(c.iat + elapsed, wall2))lastClock = now lastWorld = world serverNow = c.iat + elapsed if startFn then
-                                payloadStarted = true
-                                local started, accepted = pcall(startFn)if not started or accepted == false then
-                                    restartRequired = true revoke("Startup failed. Restart required.", "error")return
-                                end
-                            end
-                            networkRetries = 0 notify("Login successful.", "active")
-                        end
-                        notify("Verifying key...", "pending")
-                        local started, request = pcall(deps.post, cfg.url, {["Content-Type"]= "application/json"}, body, protected(admitted), cfg.timeout)if not started or type(request)~= "number" or request <= 0 then
-                            revoke("HTTP request could not start.", "error")
-                        elseif pending and pending.id == id then
-                            pending.request = request
-                        end
-                    end
-                    local url = cfg.url .. (cfg.url:find("?", 1, true)and "&" or "?").. "rebrand=".. P.form_encode(cfg.rebrand).. "&product=".. P.form_encode(cfg.product).. "&pack_id=".. P.form_encode(cfg.packId or "local-paid")
-                    local started, request = pcall(deps.get, url, {["Accept"]= "application/json"}, protected(challenged), cfg.timeout)if not started or type(request)~= "number" or request <= 0 then
-                        revoke("HTTP request could not start.", "error")return false
-                    end
-                    if pending and pending.id == id then
-                        pending.request = request
+                    if expiry and server + rtt >= expiry then
+                        return block(expiredText, "expired")
                     end
                     return true
                 end
-                function A.DescribeResponse(raw)
-                    return responseError(raw)
-                end
-                function A.RejectResponse(raw)
-                    local text, blocked, code = responseError(raw)revoke(text, blocked and "disabled" or "denied", code)return text
-                end
-                function A.GetAdmission()
-                    if current()then
-                        return admissionToken, admissionClaims
+                return E
+            end
+            local CreateAuth = function(P, cfg, deps)
+                local A = {}
+                local licenseScope = P.md5(cfg.url .. "\0" .. cfg.game .. "\0" .. cfg.secret)
+                local phase, message = "locked", "Enter your key to sign in."
+                local allowed, pending, generation = false, nil, 0
+                local expiresAt, admissionToken, admissionClaims
+                local lastRequestLatencyMs, lastResponseTime, lastResponseWorld
+                local startFn, stopFn, payloadStarted, restartRequired
+                local localExpiry = deps.localExpiry
+                do
+                    local stored = loadSession(licenseScope)
+                    if stored then
+                        allowed = true
+                        expiresAt = stored.expiresAt
+                        admissionToken = stored.token or ("vip-session-" .. tostring(stored.expiresAt or 0))
+                        admissionClaims = {
+                            lua_delivery = "local",
+                            exp = stored.expiresAt or 0,
+                            iat = os.time(),
+                            license_exp = stored.expiresAt or 0,
+                        }
+                        phase, message = "active", "Session restored"
                     end
+                end
+                if localExpiry then
+                    local ok, text, state = localExpiry.Status()
+                    if not ok then
+                        message, phase = text, state
+                    end
+                end
+                local function finite(n)
+                    return type(n) == "number" and n == n and n ~= math.huge and n ~= -math.huge
+                end
+                local function readClock()
+                    local ok, n, w = pcall(deps.clock)
+                    if ok and finite(n) and n >= 0 and w ~= nil then
+                        return n, w
+                    end
+                end
+                local function current()
+                    if not allowed or restartRequired then
+                        return false
+                    end
+                    if expiresAt and os.time() >= expiresAt then
+                        return false
+                    end
+                    return true
+                end
+                local function notify(text, state)
+                    message, phase = text, state
+                    if type(deps.status) == "function" then
+                        pcall(deps.status, text, state)
+                    end
+                end
+                local function stopPayload()
+                    if payloadStarted then
+                        payloadStarted = false
+                        local ok, accepted = pcall(stopFn)
+                        if not ok or accepted == false then
+                            restartRequired = true
+                        end
+                    end
+                end
+                local function revoke(text, state)
+                    generation = generation + 1
+                    allowed, pending, expiresAt = false, nil, nil
+                    admissionToken, admissionClaims = nil, nil
+                    lastRequestLatencyMs, lastResponseTime, lastResponseWorld = nil, nil, nil
+                    stopPayload()
+                    local localDenied = false
+                    if localExpiry then
+                        local ok, localText, localPhase = localExpiry.Status()
+                        if not ok then
+                            text, state, localDenied = localText, localPhase, true
+                        end
+                    end
+                    notify(restartRequired and not localDenied and "Restart required: payload cleanup failed." or text, state or "error")
+                end
+                local function startPayload()
+                    if payloadStarted or not startFn then
+                        return true
+                    end
+                    payloadStarted = true
+                    local before = generation
+                    local ok, accepted = pcall(startFn)
+                    if not ok or accepted == false then
+                        restartRequired = true
+                        revoke("Restart required: offline script startup failed.", "error")
+                        return false
+                    end
+                    return generation == before and allowed
+                end
+                local function denyReason(reason)
+                    if type(reason) ~= "string" then
+                        return "Expired"
+                    end
+                    local lower = reason:sub(1, 120):lower():gsub("[_%s%-]+", " ")
+                    if lower == "max devices" or lower == "maximum devices"
+                        or lower == "max devices reached" then
+                        return "Max Devices"
+                    end
+                    local clean = reason
+                    for _, field in ipairs({"key", "serial"}) do
+                        if pending and type(pending[field]) == "string" and #pending[field] > 0 then
+                            local needle = pending[field]:gsub("([^%w])", "%%%1")
+                            clean = clean:gsub(needle, "[" .. field .. "]")
+                        end
+                    end
+                    if type(cfg.secret) == "string" and #cfg.secret > 0 then
+                        clean = clean:gsub(cfg.secret:gsub("([^%w])", "%%%1"), "[credential]")
+                    end
+                    clean = clean:gsub("[%c]", " "):sub(1, 120)
+                    return clean == "" and "Expired" or ("Expired: " .. clean)
+                end
+                local function configuredExpiry(result)
+                    if cfg.expiryPath == nil then
+                        return nil, true
+                    end
+                    if type(cfg.expiryPath) ~= "table" or #cfg.expiryPath == 0 then
+                        return nil, false
+                    end
+                    local v = result
+                    for _, name in ipairs(cfg.expiryPath) do
+                        if type(v) ~= "table" then
+                            return nil, false
+                        end
+                        v = rawget(v, name)
+                    end
+                    return v, finite(v) and v > 0 and v % 1 == 0
+                end
+                local function begin(key)
+                    if restartRequired or pending then
+                        return false
+                    end
+                    if localExpiry then
+                        local ok, text, state = localExpiry.Status()
+                        if not ok then
+                            revoke(text, state)
+                            return false
+                        end
+                    end
+                    if type(key) ~= "string" then
+                        key = ""
+                    end
+                    key = key:match("^%s*(.-)%s*$")
+                    if #key == 0 or #key > 512 then
+                        revoke("Expired: enter a valid key.", "denied")
+                        return false
+                    end
+                    local now, world = readClock()
+                    if not now then
+                        revoke("Phone clock unavailable. Please try again.", "error")
+                        return false
+                    end
+                    local okSerial, serial = pcall(deps.serial, key)
+                    if not okSerial or type(serial) ~= "string" or #serial == 0 or #serial > 512 then
+                        local failure = tostring(serial)
+                        local text = "Device identifier unavailable."
+                        if not okSerial and failure:find("DEVICE_CACHE_CONFLICT", 1, true) then
+                            text = "Saved device records conflict. Restore the registered device backup."
+                        elseif not okSerial and failure:find("DEVICE_CACHE_RECOVERY_REQUIRED", 1, true) then
+                            text = "Saved device data could not be recovered. Check storage or restore its backup."
+                        elseif not okSerial and failure:find("DEVICE_CACHE_SAVE_FAILED", 1, true) then
+                            text = "Device cache could not be saved. Check game storage access."
+                        end
+                        revoke(text, "error")
+                        return false
+                    end
+                    generation = generation + 1
+                    local requestId = generation
+                    local timeout = tonumber(cfg.timeout) or 18
+                    pending = {
+                        id = requestId,
+                        key = key,
+                        serial = serial,
+                        started = now,
+                        world = world,
+                        deadline = now + timeout,
+                        retries = math.max(0, tonumber(cfg.retryCount) or 0),
+                    }
+                    notify("Signing in...", "pending")
+                    if not pending or pending.id ~= requestId or generation ~= requestId then
+                        return false
+                    end
+                    local body = "game=" .. P.form_encode(cfg.game)
+                        .. "&user_key=" .. P.form_encode(key)
+                        .. "&serial=" .. P.form_encode(serial)
+                    local send
+                    local function received(success, raw)
+                        if not pending or pending.id ~= requestId or generation ~= requestId then
+                            return
+                        end
+                        local currentTime, worldNow = readClock()
+                        if not currentTime or worldNow ~= pending.world or currentTime < pending.started
+                            or currentTime >= pending.deadline then
+                            revoke("Request expired. Please sign in again.", "error")
+                            return
+                        end
+                        if success ~= true or type(raw) ~= "string" or #raw == 0 or #raw > 32768 then
+                            if (pending.retries or 0) > 0 then
+                                pending.retries = pending.retries - 1
+                                pending.started = currentTime
+                                pending.deadline = currentTime + timeout
+                                pending.retryAt = currentTime + math.max(1, math.ceil(tonumber(cfg.retryDelay) or 0.6))
+                                notify("Connection unstable. Retrying...", "pending")
+                                return
+                            end
+                            revoke("Connection failed. Please try again.", "error")
+                            return
+                        end
+                        local ok, result = pcall(deps.decode, raw)
+                        if not ok or type(result) ~= "table" then
+                            revoke("Invalid server response.", "error")
+                            return
+                        end
+                        if result.status ~= true then
+                            revoke(denyReason(result.reason), "denied")
+                            return
+                        end
+                        local data = result.data
+                        if type(data) ~= "table" or type(data.token) ~= "string" or #data.token ~= 32
+                            or not data.token:match("^[%x]+$") or not finite(data.rng) or data.rng % 1 ~= 0 then
+                            revoke("Incomplete server response.", "error")
+                            return
+                        end
+                        local expected = P.md5(cfg.game .. "-" .. key .. "-" .. serial .. "-" .. cfg.secret)
+                        if not P.constant_time_equal(data.token:lower(), expected) then
+                            revoke("Server token verification failed.", "denied")
+                            return
+                        end
+                        local okWall, wall = pcall(deps.wall)
+                        if not okWall or not finite(wall) then
+                            revoke("Phone clock unavailable.", "error")
+                            return
+                        end
+                        local elapsed = currentTime - pending.started
+                        if localExpiry then
+                            local accepted, text, state = localExpiry.Accept(data.rng, currentTime, worldNow, wall, elapsed)
+                            if not accepted then
+                                revoke(text, state)
+                                return
+                            end
+                        elseif math.abs(wall - data.rng) > (cfg.clockSkew or 120) then
+                            revoke("Phone/server clock mismatch. Check automatic time.", "error")
+                            return
+                        end
+                        local expiry, validExpiry = configuredExpiry(result)
+                        if not validExpiry then
+                            revoke("Configured server expiry field is missing or invalid.", "error")
+                            return
+                        end
+                        if expiry and expiry - data.rng - elapsed <= 0 then
+                            revoke("Expired", "denied")
+                            return
+                        end
+                        local fixedExpiry = localExpiry and localExpiry.GetExpiry()
+                        if fixedExpiry then
+                            expiry = math.min(expiry or fixedExpiry, fixedExpiry)
+                        end
+                        lastRequestLatencyMs = elapsed * 1000
+                        lastResponseTime, lastResponseWorld = currentTime, worldNow
+                        pending = nil
+                        allowed, expiresAt = true, expiry
+                        admissionToken = data.token
+                        local sessionExpiry = expiry or (data.rng + 86400)
+                        admissionClaims = {
+                            lua_delivery = "local",
+                            exp = sessionExpiry,
+                            iat = data.rng,
+                            license_exp = sessionExpiry,
+                        }
+                        saveSession(licenseScope, expiresAt, admissionToken)
+                        if not startPayload() then
+                            return
+                        end
+                        notify("Login successful.", "active")
+                    end
+                    send = function()
+                        if not pending or pending.id ~= requestId or generation ~= requestId then
+                            return
+                        end
+                        local ok, accepted = pcall(deps.post, cfg.url,
+                            {["Content-Type"] = "application/x-www-form-urlencoded"},
+                            body, received, timeout)
+                        if not ok or accepted == false then
+                            if (pending.retries or 0) > 0 then
+                                pending.retries = pending.retries - 1
+                                pending.retryAt = (readClock() or pending.started) + math.max(1, math.ceil(tonumber(cfg.retryDelay) or 0.6))
+                                notify("Connection unstable. Retrying...", "pending")
+                            else
+                                revoke("HTTP request could not start.", "error")
+                            end
+                        end
+                    end
+                    pending.send = send
+                    send()
+                    return true
+                end
+                function A.Login(key)
+                    if allowed then
+                        return false
+                    end
+                    return begin(key)
                 end
                 function A.Tick()
-                    if not brandingAvailable()then
-                        revoke("Required channel/branding module unavailable.", "disabled")
-                        return
-                    end
                     if pending then
-                        validPending(pending.id)return
-                    end
-                    if not current()then
-                        return
-                    end
-                    if true then return end
-                    local t = clock()if not t then
-                        return
-                    end
-                    if policyPending then
-                        if policyStarted and t - policyStarted >= cfg.timeout then
-                            revoke("Connection check timed out. Reconnecting automatically...", "retry")
-                        end
-                        return
-                    end
-                    if not policyAt or t < policyAt then
-                        return
-                    end
-                    policyAt = t + 120 policyPending = true policyStarted = t
-                    local token = admissionToken
-                    local policyNonce = UniversalCrypto.sha256(token .. tostring(t).. tostring(generation))
-                    local started, request = pcall(deps.get, cfg.url:gsub("action=login", "action=status").. "&check_nonce=".. policyNonce, {["Accept"]= "application/json", ["Authorization"]= "Bearer ".. admissionClaims.session_token,}, function(success, raw)
-                        policyPending = false if not current()or admissionToken ~= token then
+                        local now = readClock()
+                        if not now then
+                            revoke("Login clock unavailable. Please try again.", "locked")
                             return
                         end
-                        if success ~= true then
-                            local text, blocked, code = responseError(raw)if code then
-                                revoke(text, blocked and "disabled" or "denied", code)
-                            else
-                                revoke("Connection unavailable. Reconnecting automatically...", "retry")
+                        if pending.retryAt and now >= pending.retryAt then
+                            pending.retryAt = nil
+                            if pending.send then
+                                pending.send()
                             end
                             return
                         end
-                        local valid, c = pcall(signed, raw, "lua-status+jwt")
-                        local wallOK, wall = pcall(deps.wall)if success ~= true or not valid or not wallOK or c.iss ~= "meow-lua-v1" or c.aud ~= "lua-policy-v1" or c.pack_id ~= cfg.packId or type(c.iat)~= "number" or type(c.exp)~= "number" or c.iat > wall + 120 or c.exp <= wall or c.exp - c.iat ~= 90 or(c.allowed ~= 0 and c.allowed ~= 1)or c.sub ~= admissionClaims.sub or c.device_id ~= admissionClaims.device_id or c.check_nonce ~= policyNonce then
-                            revoke("Server signature or status invalid. Contact your seller.", "disabled")return
+                        if now >= pending.deadline then
+                            revoke("Request timed out. Please try again.", "error")
                         end
-                        if c.allowed == 0 then
-                            local text, blocked, code = responseError(raw)revoke(text, blocked and "disabled" or "denied", code)
-                        else
-                            local brandingOK, branding = pcall(signedBranding, c)
-                            local nameOK, name = pcall(UniversalCrypto.b64, c.display_name_b64 or "")if not brandingOK or not nameOK or type(name)~= "string" or #name < 1 or #name > 192 or name:find("[%z\001-\031\127]")then
-                                revoke("Server branding invalid.", "disabled")return
-                            end
-                            if deps.branding then
-                                deps.branding(name, c.channel_link or "", branding, true)
+                        return
+                    end
+                    if allowed then
+                        local now = readClock()
+                        if expiresAt and now and now >= expiresAt then
+                            clearSession()
+                            revoke("Key Expired.. Contact Your Seller For Renewal.", "expired")
+                            return
+                        end
+                        if localExpiry then
+                            local ok, text, state = localExpiry.Status()
+                            if not ok then
+                                revoke(text, state)
                             end
                         end
-                    end, cfg.timeout)if not started or type(request)~= "number" or request <= 0 then
-                        policyPending = false revoke("Connection unavailable. Reconnecting automatically...", "retry")
                     end
                 end
                 function A.IsAuthorized()
                     return current()
                 end
                 function A.Logout()
-                    revoke("Signed out.", "locked")
+                    clearSession()
+                    revoke("Expired: signed out.", "locked")
                 end
                 function A.FailClosed(text, requiresRestart)
-                    restartRequired = requiresRestart == true revoke(text, requiresRestart and "disabled" or "error")
+                    if requiresRestart == true then
+                        restartRequired = true
+                    end
+                    revoke(text or "Online access unavailable.", "error")
                 end
                 function A.ReportClockTampering()
-                    revoke("Clock context changed. Sign in again.", "locked")
+                    if localExpiry then
+                        localExpiry.MarkTampered()
+                    end
+                    revoke("Don't be over smart", "tampered")
                 end
                 function A.Bind(onStart, onStop)
-                    if type(onStart)~= "function" or type(onStop)~= "function" then
+                    if type(onStart) ~= "function" or type(onStop) ~= "function" then
                         return false, "START_AND_STOP_REQUIRED"
                     end
-                    if startFn and startFn ~= onStart then
+                    if startFn and (startFn ~= onStart or stopFn ~= onStop) then
                         return false, "ALREADY_BOUND"
                     end
-                    startFn, stopFn = onStart, onStop return true
+                    startFn, stopFn = onStart, onStop
+                    if A.IsAuthorized() then
+                        return startPayload()
+                    end
+                    return true
                 end
                 function A.Unbind()
-                    revoke("Disconnected.", "locked")startFn, stopFn = nil, nil
+                    revoke("Offline script disconnected.", "locked")
+                    startFn, stopFn = nil, nil
                 end
                 function A.GetRemainingSeconds()
-                    local t = clock()return current()and math.max(0, math.floor(deadline - t))or 0
+                    if current() and expiresAt then
+                        return math.max(0, math.floor(expiresAt - os.time()))
+                    end
+                    return 0
                 end
                 function A.GetState()
-                    return{
+                    local authorized = current()
+                    local sample, age
+                    if authorized and lastRequestLatencyMs ~= nil then
+                        local now, world = readClock()
+                        if now and world == lastResponseWorld and now >= lastResponseTime then
+                            sample, age = lastRequestLatencyMs, now - lastResponseTime
+                        end
+                    end
+                    return {
                         phase = phase,
                         message = message,
-                        code = errorCode,
-                        authorized = current(),
+                        authorized = authorized,
+                        sessionAuthorized = authorized,
                         expiresAt = expiresAt,
-                        pending = pending ~= nil,
-                        restartRequired = restartRequired == true,
+                        accessPolicy = "game_session",
+                        expiryCheckPolicy = "login_only",
                         periodicRecheck = false,
-                        expiryCheckPolicy = "signed_license_deadline",
-                        accessPolicy = "universal_product",
+                        pending = pending ~= nil,
+                        linked = startFn ~= nil,
+                        restartRequired = restartRequired == true,
+                        lastRequestLatencyMs = sample,
+                        lastRequestLatencyAgeSeconds = age,
+                        latencyScope = "license_http_round_trip",
                     }
+                end
+                function A.GetAdmission()
+                    if current() then
+                        if not admissionClaims then
+                            local fallback = expiresAt or (os.time() + 3600)
+                            admissionClaims = {lua_delivery = "local", exp = fallback, iat = os.time(), license_exp = fallback}
+                        end
+                        if not admissionToken then
+                            admissionToken = "vip-session-" .. tostring(expiresAt or 0)
+                        end
+                        return admissionToken, admissionClaims
+                    end
+                end
+                function A.DescribeResponse(raw)
+                    return "Server request failed. Check connection or panel setup."
+                end
+                function A.RejectResponse(raw)
+                    local text = A.DescribeResponse(raw)
+                    revoke(text, "denied")
+                    return text
                 end
                 return A
             end
-            local Core = {Primitives = Primitives}function Core.new(config, dependencies)
-                assert(type(config)== "table" and type(dependencies)== "table", "License configuration and dependencies required")
-                local deps = {}for key, value in pairs(dependencies)do
-                    deps[key]= value
+            local Core = {Primitives = Primitives}
+            function Core.new(config, dependencies)
+                assert(type(config) == "table" and type(dependencies) == "table", "License configuration and dependencies required")
+                local deps = {}
+                for key, value in pairs(dependencies) do
+                    deps[key] = value
+                end
+                if deps.localExpiry == nil then
+                    deps.localExpiry = CreateLocalExpiry(config)
                 end
                 return CreateAuth(Primitives, config, deps)
             end
@@ -1594,8 +1658,8 @@ local embeddedLogin = (function()
                 rotRect(lx + 11.5, ly + 15.5, 12, 3.4, cyan, 86, 48, 0, 0.5)
                 rotRect(lx + 20.5, ly + 23.5, 12, 3.4, cyan, 86, -48, 0, 0.5)
                 d.BuildStage = "titles"
-                label("MEOW PUBLIC V.11", 82, 33, 19, white, 0, 0.5)
-                label("LICENSE AUTHENTICATION", 82, 54, 11, cyan, 0, 0.5)
+                label("VIP FIREWALL", 82, 33, 19, white, 0, 0.5)
+                label("PANEL KEY LOGIN", 82, 54, 11, cyan, 0, 0.5)
                 round(mw - 58, 28, 30, 30, 8, inputEdge, 85)
                 round(mw - 57, 29, 28, 28, 7, inputBg, 86)
                 rotRect(mw - 49, 42, 12, 2, white, 87, 45, 0.5, 0.5)
@@ -1678,7 +1742,7 @@ local embeddedLogin = (function()
                 d.BuildStage = "buy-key"
                 local fy = mh - 42
                 rectangle(28, fy, pw, 1, divCol, 84)
-                label("MEOW PUBLIC V.11", px, fy + 20, 11, muted, 0, 0.5)
+                label("VIP FIREWALL", px, fy + 20, 11, muted, 0, 0.5)
                 label("Get Key / Support >", px + pw, fy + 20, 11, cyan, 1, 0.5)
                 button(px + pw - 140, fy + 4, 145, 32, function()
                     local runtime = rawget(_G, "LunarLoginRuntime")
@@ -2720,7 +2784,7 @@ local embeddedLogin = (function()
                     L.Save()
                 end
                 if L.Licensed then
-                    local p = parent()if not L.ChannelGate.Ready then
+                    local p = parent()if false then
                         if L.ChannelUI and(not valid(L.ChannelUI.Container)or L.ChannelUI.Parent ~= p or L.ChannelUI.Waiting ~= L.ChannelGate.Waiting or L.ChannelUI.Error ~= L.ChannelGate.Error)then
                             destroy(L.ChannelUI)L.ChannelUI = nil
                         end
@@ -2744,16 +2808,16 @@ local embeddedLogin = (function()
                     if L.BrandUI and(not valid(L.BrandUI.Container)or(L.BrandUI.SourceParent or L.BrandUI.Parent)~= p)then
                         destroy(L.BrandUI)L.BrandUI = nil
                     end
-                    L.ChannelAccepted = true
+                    L.ChannelAccepted = true L.Authorized = true L.WelcomeShown = true _G.__LUNAR_WELCOME_SHOWN = true
                     local license = {expiresAt = L.Auth.GetState().expiresAt, remainingSeconds = L.Auth.GetRemainingSeconds(),}if not L.BrandUI then
-                        L.BrandUI = UI.Branding(L.DisplayName or "Meow", license)
+                        L.BrandUI = UI.Branding(L.DisplayName or "VIP FIREWALL", license)
                     end
                     if L.BrandUI then
                         local _, admission = L.Auth.GetAdmission()
                         local version = admission and admission.lua_delivery == "online" and admission.lua_version if type(version)~= "string" or #version > 32 or not version:match("^%d[%w._%-]*$")then
                             version = nil
                         end
-                        UI.UpdateBranding(L.BrandUI, L.DisplayName or "Meow", os.time(), license, L.OnlineStage, version)
+                        UI.UpdateBranding(L.BrandUI, L.DisplayName or "VIP FIREWALL", os.time(), license, L.OnlineStage, version)
                     end
                     L.NeedsUpdate = L.Dirty or not L.BrandUI return
                 end
@@ -2793,7 +2857,7 @@ local embeddedLogin = (function()
                 message = l.Status,
                 periodicRecheck = false,
                 expiryCheckPolicy = "signed_license_deadline",
-                channelPending = l.Licensed and not l.ChannelGate.Ready,
+                channelPending = false,
                 displayName = l.DisplayName,
                 saveOK = not l.Dirty,
                 identityState = l.Diagnostics.Identity,
@@ -3137,7 +3201,7 @@ local embeddedLogin = (function()
             luaVersion = MeowBuild.Version,
             errors = API.Errors,
             lastError = API.LastError,
-            endpoint = MeowPack.ConnectionURL or "",
+            endpoint = MasterLicenseConfig.url or "",
         }
     end
     function API.Update()

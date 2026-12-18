@@ -17249,6 +17249,7 @@ do
         posY = nil,
         pressing = false,
         moved = false,
+        dragged = false,
         movedT = 0,
         dragBaseX = nil,
         dragBaseY = nil,
@@ -17394,9 +17395,17 @@ do
         local sc = math.max(0.9, size / 48)
         local padX = math.max(10, math.min(28, vw * 0.012))
         local padY = math.max(10, math.min(28, vh * 0.012))
-        -- Reserve room on the left of the badge for the ESP counter (PLAYER | BOT).
-        local x0 = tonumber(F.posX) or math.max(320, math.min(480, vw * 0.18))
-        local y0 = tonumber(F.posY) or math.max(110, vh * 0.30)
+        -- Default: floating icon hugs the left edge, vertically centered.
+        -- Once dragged by the player, keep the dragged position (clamped to screen).
+        local x0, y0
+        if F.dragged then
+            x0 = tonumber(F.posX)
+            y0 = tonumber(F.posY)
+        end
+        if not x0 or not y0 then
+            x0 = padX
+            y0 = math.floor((vh - size) * 0.5 + 0.5)
+        end
         x0 = math.max(padX, math.min(vw - size - padX, x0))
         y0 = math.max(padY, math.min(vh - size - padY, y0))
         F.posX, F.posY = x0, y0
@@ -17406,43 +17415,14 @@ do
 
     function _G.FpsButton.LayoutCounter()
         local F = _G.FpsButton
-        if not (F.txtSlot and F.cx and F.cy) then return end
-        local scale = F.scale or 1
-        local w, h = F.cw or 72, F.ch or 72
+        if not F.txtSlot then return end
         local vw, vh = F.vw or 1920, F.vh or 1080
-        local fontPx = F.lastFontPx or math.max(10, math.floor((F.FontPt or 13) * scale + 0.5))
-        local text = tostring(F.lastText or "")
-        local pad = math.max(8, math.min(18, vh * 0.012))
-        local gap = math.max(8, 6 * scale)
-        local estW = math.floor(#text * fontPx * 0.62 + 0.5)
-        local x0, y0 = F.cx, F.cy
-        local px, py, ax, ay, mode
-        -- Preferred: left side of the badge, right-aligned text ending just before the badge.
-        if (x0 - gap - estW) >= pad then
-            px, py, ax, ay, mode = x0 - gap, y0 + h * 0.5, 1, 0.5, "left"
-        else
-            -- Badge dragged too close to the left edge: put counter under (or above) it.
-            local bx = math.max(pad, math.min(vw - estW - pad, x0))
-            local belowY = y0 + h + gap * 0.55
-            local aboveY = y0 - gap * 0.55
-            if (belowY + fontPx) <= (vh - pad) then
-                px, py, ax, ay, mode = bx, belowY, 0, 0, "below"
-            elseif (aboveY - fontPx) >= pad then
-                px, py, ax, ay, mode = bx, aboveY, 0, 1, "above"
-            else
-                local rx = x0 + w + gap
-                if (rx + estW) <= (vw - pad) then
-                    px, py, ax, ay, mode = rx, y0 + h * 0.5, 0, 0.5, "right"
-                else
-                    local fx = math.max(pad, vw - estW - pad)
-                    px, py, ax, ay, mode = fx, y0 + h * 0.5, 0, 0.5, "onscreen"
-                end
-            end
-        end
-        F.txtMode, F.txtX, F.txtY = mode, px, py
+        -- ESP counter is independent of the floating icon: fixed at screen center.
+        local px, py = vw * 0.5, vh * 0.5
+        F.txtMode, F.txtX, F.txtY = "center", px, py
         pcall(function()
             F.txtSlot:SetPosition(MakeV2(px, py))
-            F.txtSlot:SetAlignment(MakeV2(ax, ay))
+            F.txtSlot:SetAlignment(MakeV2(0.5, 0.5))
         end)
     end
 
@@ -17458,7 +17438,6 @@ do
                 F.pill.slot:SetSize(MakeV2(w, h))
             end)
         end
-        if F.LayoutCounter then F.LayoutCounter() end
         if F.btnSlot then
             pcall(function()
                 F.btnSlot:SetPosition(MakeV2(x0 - 6 * scale, y0 - 6 * scale))
@@ -17592,6 +17571,7 @@ do
         end
         F.cx, F.cy, F.cw, F.ch, F.scale = x0, y0, w, h, scale
         F.SyncCounter()
+        if F.LayoutCounter then F.LayoutCounter() end
         return true
     end
 
@@ -17649,6 +17629,7 @@ do
                     local dx, dy = px - F.dragPtrX, py - F.dragPtrY
                     if not F.moved and (math.abs(dx) > 10 or math.abs(dy) > 10) then
                         F.moved = true
+                        F.dragged = true
                         F.dragMoveT = now
                     end
                     if F.moved then
@@ -17693,6 +17674,7 @@ do
                 local fontPx = F.lastFontPx or math.max(10, math.floor((F.FontPt or 13) * (F.scale or 1) + 0.5))
                 F.donorFontApplied = F.ApplyTextStyle(F.txt, fontPx)
             end
+            if F.LayoutCounter then F.LayoutCounter() end
         end
     end
 
@@ -19958,9 +19940,9 @@ do
         wRound(24, 312, 712, 122, 12, borderCol, 3)
         wRound(25.2, 313.2, 709.6, 119.6, 10.8, boxCol, 4)
         local guides = {
-            "MENU: TAP THE FLOATING ICON (LEFT SIDE)",
+            "MENU: TAP THE FLOATING ICON (LEFT SIDE CENTER)",
             "OPEN / CLOSE: TAP THE SAME ICON ANYTIME",
-            "COUNTER: SHOWS PLAYER | BOT ON THE LEFT OF THE ICON",
+            "COUNTER: PLAYER | BOT AT SCREEN CENTER",
         }
         for i, line in ipairs(guides) do
             local ly = 334 + (i - 1) * 30

@@ -18466,7 +18466,7 @@ do
 
     LM.Layout = {
         { name = "Visuals", icon = "ic_visuals", tabs = {
-            { title = "ESP", two = true, keys = { "_title:Player ESP", "ESP_All", "PlayerESPOpacity", "BoxESPEnabled", "PlayerNameESPEnabled", "PlayerDistanceESPEnabled", "PlayerWeaponESPEnabled", "PlayerHealthBarEnabled", "EnemyCounterEnabled", "SnapLineEnabled", "SnapLineOpacity", "RearEnemyAlertEnabled" } },
+            { title = "ESP", rowH = 36, sliderH = 60, titleH = 34, keys = { "_title:Player ESP", "ESP_All", "PlayerESPOpacity", "BoxESPEnabled", "PlayerNameESPEnabled", "PlayerDistanceESPEnabled", "PlayerWeaponESPEnabled", "PlayerHealthBarEnabled", "EnemyCounterEnabled", "SnapLineEnabled", "SnapLineOpacity", "RearEnemyAlertEnabled" } },
             { title = "Wallhack", keys = { "_title:Wallhack", "WallHackEnabled", "WallHackGlowEnabled", "WallHackGlowMode", "GlowIntensity", "ColorEnemyWHVis", "ColorEnemyWHOcc" } },
             { title = "Alerts", keys = { "_title:Alerts", "GrenadeAlertEnabled", "MolotovAlertEnabled" } },
             { title = "View", keys = { "_title:Camera", "iPadViewEnabled", "iPadViewFOV", "_title:Environment", "NoGrassEnabled", "NoFogEnabled" } },
@@ -18730,18 +18730,38 @@ do
 
     function LM.RowCheck(R, x, y, cw, f, rowH)
         f = f or 1
+        local VIS = GetVisEnum()
         local rh = (rowH or LM.RowH) * f
         local on = false
         pcall(function() on = R.GetFunc() and true or false end)
         local boxH = math.max(30 * f, rh - 4 * f)
         local by = y + (rh - boxH) * 0.5
         LM.Img("ui_row_bg", x, by, cw, boxH, nil, 5, LM.content)
-        if on then
-            LM.Rect(x, by + 8 * f, 5 * f, boxH - 16 * f, LM.C.accent, 6, LM.content)
+        local sel = {}
+        LM.RoundRect(x, by, cw, boxH, 8 * f, LM.C.accent, 6, sel)
+        LM.RoundRect(x + 2 * f, by + 2 * f, cw - 4 * f, boxH - 4 * f, 6 * f, {86/255, 38/255, 142/255, 1}, 7, sel)
+        LM.Rect(x + 4 * f, by + 7 * f, 5 * f, boxH - 14 * f, LM.C.cyan, 8, sel)
+        for _, it in ipairs(sel) do LM.content[#LM.content + 1] = it end
+        local function showSel(v)
+            for _, it in ipairs(sel) do
+                if it and it.w and Valid(it.w) then
+                    pcall(function() it.w:SetWidgetVisibility(v and VIS.HitTestInvisible or VIS.Collapsed) end)
+                    pcall(function() it.w:SetRenderOpacity(v and 1.0 or 0.0) end)
+                end
+            end
         end
-        local ck = LM.Check * f
-        local img = LM.Img(on and "ui_check_on" or "ui_check_off", x + 14 * f, by + (boxH - ck) * 0.5, ck, ck, nil, 6, LM.content)
-        local tx = LM.Text(R.Text, x + 14 * f + ck + 12 * f, by + boxH * 0.5, LM.Font * f, on and LM.C.title or LM.C.rowText, 0, 0.5, 7, LM.content)
+        local ck = math.min(LM.Check * f, boxH - 8 * f)
+        local ckx = x + 16 * f
+        local img = LM.Img(on and "ui_check_on" or "ui_check_off", ckx, by + (boxH - ck) * 0.5, ck, ck, nil, 10, LM.content)
+        local tx = LM.Text(R.Text, ckx + ck + 14 * f, by + boxH * 0.5, LM.Font * f, on and LM.C.white or LM.C.rowText, 0, 0.5, 10, LM.content)
+        local function applyState(v)
+            showSel(v)
+            if img then _G.MWIconSet(img, v and "ui_check_on" or "ui_check_off") end
+            if tx and tx.w and Valid(tx.w) then
+                pcall(function() tx.w:SetColorAndOpacity(LMslate(v and LM.C.white or LM.C.rowText)) end)
+            end
+        end
+        applyState(on)
         local function grow(p)
             pcall(function()
                 if tx and tx.w and Valid(tx.w) then
@@ -18756,11 +18776,11 @@ do
                 end
             end)
         end
-        LM.Button(x, by, cw, boxH, 10, LM.content, function()
+        LM.Button(x, by, cw, boxH, 20, LM.content, function()
             local cur = false; pcall(function() cur = R.GetFunc() and true or false end)
             pcall(function() R.SetFunc(not cur) end)
             local now = false; pcall(function() now = R.GetFunc() and true or false end)
-            if img then _G.MWIconSet(img, now and "ui_check_on" or "ui_check_off") end
+            applyState(now)
         end, function() grow(true) end, function() grow(false) end)
     end
 
@@ -18800,9 +18820,10 @@ do
         end)
     end
 
-    function LM.RowSlider(R, x, y, tw, f)
+    function LM.RowSlider(R, x, y, tw, f, sldH)
         f = f or 1
         tw = tw or (784 * f)
+        local sh = sldH or LM.SliderH
         local mn, mx = R.MinValue or 0, R.MaxValue or 100
         local denom = math.max(1, mx - mn)
         local function clampv(val)
@@ -18820,11 +18841,11 @@ do
             return tostring(val)
         end
         local v = getv()
-        local boxH = (LM.SliderH - 4) * f
+        local boxH = (sh - 4) * f
         local boxKey = (tw >= 500) and "ui_slider_bg" or "ui_slider_col_bg"
         LM.Img(boxKey, x, y + 2 * f, tw, boxH, nil, 5, LM.content)
         local lblFs = (R.CompactLabel and math.min(LM.Font, 22) or LM.Font)
-        local labelY = y + 2 * f + 19 * f
+        local labelY = y + 2 * f + math.min(19, (sh - 4) * 0.27) * f
         LM.Text(R.Text, x + 16 * f, labelY, lblFs * f, LM.C.rowText, 0, 0.5, 6, LM.content)
         local function fitValFs(str)
             local base = (R.CompactVal and math.min(LM.Font, 21) or LM.Font)
@@ -18856,7 +18877,7 @@ do
         local pad = 10 * f
         local sx = hasStepper and (x + pad + bw + gap) or (x + 16 * f)
         local stw = hasStepper and math.max(60 * f, tw - 2 * (pad + bw + gap)) or math.max(60 * f, tw - 32 * f)
-        local sy = y + 2 * f + 40 * f
+        local sy = y + 2 * f + math.min(40, (sh - 4) * 0.53) * f
         local trackH = 26 * f
         pcall(function()
             local sl = NewUMGObj("/Script/UMG.Slider", LM.root)
@@ -19419,6 +19440,8 @@ do
         local cw = 784
         local twoCol = (tab.two == true)
         local rowH = tab.rowH or LM.RowH
+        local sliderH = tab.sliderH or LM.SliderH
+        local titleH = tab.titleH or LM.TitleH
 
         local need = 0
         local pairSlot = 0
@@ -19426,7 +19449,7 @@ do
             local R = rows[key]
             if key:sub(1, 7) == "_title:" then
                 if pairSlot == 1 then pairSlot = 0 end
-                need = need + LM.TitleH
+                need = need + titleH
             elseif key:sub(1, 7) == "_rules:" then
                 if pairSlot == 1 then pairSlot = 0 end
                 need = need + 4 + #LM.Rules * LM.RuleRowH
@@ -19440,7 +19463,7 @@ do
                 if pairSlot == 1 then pairSlot = 0 end
                 need = need + rowH
             elseif R then
-                local h = (R.Type == "slider") and LM.SliderH or rowH
+                local h = (R.Type == "slider") and sliderH or rowH
                 if twoCol then
                     if pairSlot == 0 then
                         pairSlot = 1
@@ -19528,7 +19551,7 @@ do
                 y = y + (first and 0 or 8) * f
                 LM.Rect(x, y + 2 * f, 5 * f, 20 * f, LM.C.accent, 6, LM.content)
                 LM.Text(string.upper(titleStr), x + 14 * f, y + 2 * f, 18 * f, LM.C.cyan, 0, 0, 6, LM.content)
-                y = y + (LM.TitleH - 2) * f
+                y = y + (titleH - 2) * f
             elseif key:sub(1, 7) == "_rules:" then
                 flushSliders()
                 y = LM.RenderRules(x, y, f)
@@ -19584,8 +19607,8 @@ do
                 y = LM.RenderSkinFinder(x, y, f)
             elseif R then
                 if R.Type == "slider" then
-                    placeRow(LM.SliderH * f, function(px, py, pw)
-                        LM.RowSlider(R, px, py, pw, f)
+                    placeRow(sliderH * f, function(px, py, pw)
+                        LM.RowSlider(R, px, py, pw, f, sliderH)
                     end)
                 elseif R.Type == "drop" then
                     flushSliders()

@@ -16411,7 +16411,7 @@ do
 
     do
         local _sxIcons = {
-            ["fps_pill"] = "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",
+            ["fps_pill"] = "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",
             ["ic_aimbot"] = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABpElEQVR42u2b0ZGEIAyGLcFSKMESKIESLIEOKMUSLIESLMESuHWGnd3xQDgIoMefmbysO0g+IIQQB2PM0LMOANC2A9xqlwC0+YjuDQA3v4X3BEA6AEgAAAAAAAAA6ASAcgBQ/xkAswZqExZt/8ueDmB86fzSzaTLZtsYnwZAZBruAiGeAOAYqdWUk5V6NlCv8z1gwPF8sR7/fBiS9llMG+xuAELGr57DDr/4fa0BobTxx8hOGW1PFzsHCQSKNe8zXhYOnN4QxpYAfNNUFNpZfMurCQBR0fhi78yZ+lujeF564oSxJoDZ4/Ba5BPfMtcE4Br9qSKAyTMLqgBg1I6I0AGzGgDUTTK6nOJITbH+9gyPLq2mevE91w+lvPQsS8IS0h4n+tcpvDjayQbAv0bmrIpg69OBZEjulqgu+s9DAGIyNjmdFhHtCSKYUf0NOZVY4SYvpk+ZUST9BQAsAThBbIMIhBAK4zCE4zASIkiJISmKtDguRnA1hstRXI+jQAIlMiiSQpkcCiUbxfOoFQYAAAAAAOgFQPefzXX/4SQ+nb2Ldg/gByjC0Ze5u/hiAAAAAElFTkSuQmCC",
             ["ic_arrow"] = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAA0ElEQVR42u3aQQ7DIAwEQJ6an/WppD1U6geyXpWJ5DPyKIABr733OjkWAAAAAAAAAAAAAACPxOsd16kAn+S/33UawG/y1Qip5GsRkslXIqSTr0OYAqhBmJgCVQjpRbAOIbkNViKkCqFahEQpXI2QGKQaITVQLULyd6tESC86dQgTW08VwlQBUoMwWYZWIEwfRsYRGo6kowgATAGLoG1QIaQUdhhyHHYh4krMpahrcQ8jnsY8jnoe1yChRUaTlDY5jZJaZQEAAAAAAAAAAAD8f9w2r4EwjA276AAAAABJRU5ErkJggg==",
             ["ic_bolt"] = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABpUlEQVR42u2aDZGEMAyFkYAEJCChEiphJVQCDioBCUioBCQgAQnv9maZ2bm93eWnpQlJ30wE5IO+ZF5bAag0V1UAFAAFALe6aQbQ4iGVAOp7TfeatQIIy9cPGgF0eEodAIu/UgWgWc68SgC/pjfiv9QA6PFeXgMAh8/qpANo8V2iAdRvTE8VgIB1iQXgsU1OIgCL7TLSALQbzr1YAJ+WHTUABuyXGAAOxyQCgMFx1VcHUO80vVddPhQdEadLA/CgVU8J4EbcfKD8A9rIcx+r6ah5poyzqTQvH4DMAwbiX99SmmBH3LyjnALmao6fEkBDbHpjqo2RatmJNb1k63LKOJu943MJRWOU/O1AbgAxxnnKhQmnC5FvGqTE4p7S8a9yL/Bqeo2ki5G9u8Pp8RjnCZDltRjXCdADci5G9k4AsQ8ktkyACQJS4aMTIPmayw3A2gSwuZvPCWBtAjiK5nMCMBwcnxKAo1hzOQHwZwcb3AEEDo5PCWCmWHO5AKhzBBucAZgcwQZnAI6L41MB8DmCDc4AQu53P9wAWK7NU0RiBUABUADwqh/iln9DOIWASwAAAABJRU5ErkJggg==",
@@ -17305,8 +17305,8 @@ do
         local vw, vh = hud.GetViewportSize(pc)
         local cx = hud.ScreenCenterCanvas(pc)
         if not cx or cx < 100 then cx = vw * 0.5 end
-        local size = math.max(40, math.min(54, vh * 0.052))
-        local y0 = math.max(24, math.min(40, vh * 0.035))
+        local size = math.max(46, math.min(64, vh * 0.058))
+        local y0 = math.max(18, math.min(38, vh * 0.03))
         local sc = math.max(0.8, size / 48)
         return cx - size * 0.5, y0, size, size, sc
     end
@@ -17586,10 +17586,10 @@ do
         accentDeep = {124/255, 46/255, 224/255, 1},
         gold = {255/255, 206/255, 120/255, 1},
         goldSoft = {54/255, 28/255, 82/255, 1},
-        navText = {224/255, 214/255, 245/255, 1},
+        navText = {236/255, 226/255, 250/255, 1},
         navOn = {68/255, 30/255, 104/255, 1},
-        tabText = {176/255, 160/255, 205/255, 1},
-        rowText = {236/255, 228/255, 250/255, 1},
+        tabText = {206/255, 190/255, 236/255, 1},
+        rowText = {244/255, 238/255, 255/255, 1},
         title = {250/255, 246/255, 255/255, 1},
         muted = {166/255, 150/255, 195/255, 1},
         track = {58/255, 30/255, 88/255, 1},
@@ -18257,12 +18257,12 @@ do
             { title = "Dashboard", keys = { "_home:ui" } },
         } },
         { name = "Visuals", icon = "ic_visuals", tabs = {
-            { title = "ESP", keys = { "_title:Player ESP", "ESP_All", "PlayerESPOpacity", "BoxESPEnabled", "PlayerNameESPEnabled", "PlayerDistanceESPEnabled", "PlayerWeaponESPEnabled", "PlayerHealthBarEnabled", "EnemyCounterEnabled", "SnapLineEnabled", "SnapLineOpacity", "RearEnemyAlertEnabled" } },
+            { title = "ESP", two = true, keys = { "_title:Player ESP", "ESP_All", "PlayerESPOpacity", "BoxESPEnabled", "PlayerNameESPEnabled", "PlayerDistanceESPEnabled", "PlayerWeaponESPEnabled", "PlayerHealthBarEnabled", "EnemyCounterEnabled", "SnapLineEnabled", "SnapLineOpacity", "RearEnemyAlertEnabled" } },
             { title = "Wallhack", keys = { "_title:Wallhack", "WallHackEnabled", "WallHackGlowEnabled", "WallHackGlowMode", "GlowIntensity", "ColorEnemyWHVis", "ColorEnemyWHOcc" } },
             { title = "Alerts", keys = { "_title:Alerts", "GrenadeAlertEnabled", "MolotovAlertEnabled" } },
             { title = "View", keys = { "_title:Camera", "iPadViewEnabled", "iPadViewFOV", "_title:Environment", "NoGrassEnabled", "NoFogEnabled" } },
-            { title = "Vehicle", keys = { "_title:Vehicle ESP", "VehicleScreenESPEnabled", "VehicleTextOpacity", "_title:Vehicle Types", "VehicleESP_UAZ_Enabled", "VehicleESP_Dacia_Enabled", "VehicleESP_CoupeRB_Enabled", "VehicleESP_Mirado_Enabled", "VehicleESP_Buggy_Enabled", "VehicleESP_MonsterTruck_Enabled", "VehicleESP_Roadster_Enabled", "VehicleESP_Other_Enabled" } },
-            { title = "Loot", keys = { "_title:Scan Radius", "LootDistance", "_title:Categories", "Loot_Cat_AirDrop", "Loot_Cat_AR", "Loot_Cat_Snipers", "Loot_Cat_SMG", "Loot_Cat_Shotguns", "Loot_Cat_Gear", "Loot_Cat_Scopes", "Loot_Cat_Throwables" } },
+            { title = "Vehicle", two = true, keys = { "_title:Vehicle ESP", "VehicleScreenESPEnabled", "VehicleTextOpacity", "_title:Vehicle Types", "VehicleESP_UAZ_Enabled", "VehicleESP_Dacia_Enabled", "VehicleESP_CoupeRB_Enabled", "VehicleESP_Mirado_Enabled", "VehicleESP_Buggy_Enabled", "VehicleESP_MonsterTruck_Enabled", "VehicleESP_Roadster_Enabled", "VehicleESP_Other_Enabled" } },
+            { title = "Loot", two = true, keys = { "_title:Scan Radius", "LootDistance", "_title:Categories", "Loot_Cat_AirDrop", "Loot_Cat_AR", "Loot_Cat_Snipers", "Loot_Cat_SMG", "Loot_Cat_Shotguns", "Loot_Cat_Gear", "Loot_Cat_Scopes", "Loot_Cat_Throwables" } },
             { title = "Lucky Egg", keys = { "_title:Lucky Egg", "Loot_Cat_LuckyEgg", "LuckyEggDistance" } },
         } },
         { name = "Aimbot", icon = "ic_aimbot", tabs = {
@@ -18491,8 +18491,8 @@ do
         end
     end
 
-    LM.RowH, LM.Font, LM.Check, LM.TitleH, LM.SliderH = 42, 19, 24, 36, 68
-    LM.RuleRowH = 46
+    LM.RowH, LM.Font, LM.Check, LM.TitleH, LM.SliderH = 52, 23, 31, 44, 80
+    LM.RuleRowH = 52
 
     LM.Rules = {
         { "Play Natural", "Avoid dominating every lobby." },
@@ -18508,15 +18508,15 @@ do
     function LM.RenderRules(x, y, f)
         f = f or 1
         y = y + 2 * f
-        local rowH = (LM.RuleRowH or 46) * f
-        local boxH = math.max(30 * f, rowH - 8 * f)
+        local rowH = (LM.RuleRowH or 52) * f
+        local boxH = math.max(34 * f, rowH - 8 * f)
         for _, rule in ipairs(LM.Rules) do
             local by = y + (rowH - boxH) * 0.5
             LM.Img("ui_row_bg", x, by, 784, boxH, nil, 5, LM.content)
             local ly = by + boxH * 0.5
-            LM.Rect(x + 14 * f, ly - 4 * f, 4 * f, 8 * f, LM.C.accent, 5, LM.content)
-            LM.Text(rule[1], x + 28 * f, ly, 16.5 * f, LM.C.cyan, 0, 0.5, 6, LM.content)
-            LM.Text(rule[2], x + 156 * f, ly, 15.5 * f, LM.C.rowText, 0, 0.5, 6, LM.content)
+            LM.Rect(x + 14 * f, ly - 6 * f, 5 * f, 12 * f, LM.C.accent, 5, LM.content)
+            LM.Text(rule[1], x + 30 * f, ly, 19 * f, LM.C.cyan, 0, 0.5, 6, LM.content)
+            LM.Text(rule[2], x + 178 * f, ly, 18 * f, LM.C.rowText, 0, 0.5, 6, LM.content)
             y = y + rowH
         end
         return y
@@ -18527,12 +18527,15 @@ do
         local rh = (rowH or LM.RowH) * f
         local on = false
         pcall(function() on = R.GetFunc() and true or false end)
-        local boxH = math.max(26 * f, rh - 4 * f)
+        local boxH = math.max(30 * f, rh - 4 * f)
         local by = y + (rh - boxH) * 0.5
         LM.Img("ui_row_bg", x, by, cw, boxH, nil, 5, LM.content)
+        if on then
+            LM.Rect(x, by + 8 * f, 5 * f, boxH - 16 * f, LM.C.accent, 6, LM.content)
+        end
         local ck = LM.Check * f
-        local img = LM.Img(on and "ui_check_on" or "ui_check_off", x + 12 * f, by + (boxH - ck) * 0.5, ck, ck, nil, 6, LM.content)
-        local tx = LM.Text(R.Text, x + 12 * f + ck + 10 * f, by + boxH * 0.5, LM.Font * f, LM.C.rowText, 0, 0.5, 7, LM.content)
+        local img = LM.Img(on and "ui_check_on" or "ui_check_off", x + 14 * f, by + (boxH - ck) * 0.5, ck, ck, nil, 6, LM.content)
+        local tx = LM.Text(R.Text, x + 14 * f + ck + 12 * f, by + boxH * 0.5, LM.Font * f, on and LM.C.title or LM.C.rowText, 0, 0.5, 7, LM.content)
         local function grow(p)
             pcall(function()
                 if tx and tx.w and Valid(tx.w) then
@@ -18564,12 +18567,12 @@ do
             return 1
         end
         local rh = (rowH or LM.RowH) * f
-        local boxH = math.max(28 * f, rh - 4 * f)
+        local boxH = math.max(32 * f, rh - 4 * f)
         local by = y + (rh - boxH) * 0.5
         LM.Img("ui_row_bg", x, by, cw, boxH, nil, 5, LM.content)
-        LM.Text(R.Text, x + 16 * f, by + boxH * 0.5, LM.Font * f, LM.C.rowText, 0, 0.5, 6, LM.content)
-        local pw = math.min(220 * f, cw * 0.42)
-        local ph = math.min(30 * f, boxH - 6 * f)
+        LM.Text(R.Text, x + 18 * f, by + boxH * 0.5, LM.Font * f, LM.C.rowText, 0, 0.5, 6, LM.content)
+        local pw = math.min(228 * f, cw * 0.42)
+        local ph = math.min(34 * f, boxH - 6 * f)
         local px = x + cw - pw - 12 * f
         local py = by + (boxH - ph) * 0.5
         LM.Img("ui_combo_bg", px, py, pw, ph, nil, 6, LM.content)
@@ -18583,7 +18586,7 @@ do
             swBox = LM.Rect(swx, swy, sws, sws, swCols[curIdx], 7, LM.content)
             txtOff = 32 * f
         end
-        local txt = LM.Text(tostring(texts[curIdx]), px + txtOff, py + ph * 0.5, 17 * f, LM.C.rowText, 0, 0.5, 7, LM.content)
+        local txt = LM.Text(tostring(texts[curIdx]), px + txtOff, py + ph * 0.5, 19 * f, LM.C.rowText, 0, 0.5, 7, LM.content)
         local asz = 11 * f
         LM.Img("ui_arrow", px + pw - asz - 10 * f, py + (ph - asz) * 0.5, asz, asz, LM.C.accent, 7, LM.content)
         LM.Button(px, py, pw, ph, 10, LM.content, function()
@@ -18614,11 +18617,11 @@ do
         local boxH = (LM.SliderH - 4) * f
         local boxKey = (tw >= 500) and "ui_slider_bg" or "ui_slider_col_bg"
         LM.Img(boxKey, x, y + 2 * f, tw, boxH, nil, 5, LM.content)
-        local lblFs = (R.CompactLabel and math.min(LM.Font, 18) or LM.Font)
-        local labelY = y + 2 * f + 17 * f
+        local lblFs = (R.CompactLabel and math.min(LM.Font, 22) or LM.Font)
+        local labelY = y + 2 * f + 19 * f
         LM.Text(R.Text, x + 16 * f, labelY, lblFs * f, LM.C.rowText, 0, 0.5, 6, LM.content)
         local function fitValFs(str)
-            local base = (R.CompactVal and math.min(LM.Font, 17) or LM.Font)
+            local base = (R.CompactVal and math.min(LM.Font, 21) or LM.Font)
             local n = #(tostring(str or ""))
             local lblEst = #(tostring(R.Text or "")) * (lblFs * 0.52 * f) + 44 * f
             local maxW = math.max(70 * f, tw - 32 * f - lblEst)
@@ -18642,19 +18645,19 @@ do
             end
         end
         local hasStepper = (R.Stepper == true) and (mx > mn)
-        local bw = hasStepper and (24 * f) or 0
-        local gap = hasStepper and (6 * f) or 0
+        local bw = hasStepper and (28 * f) or 0
+        local gap = hasStepper and (7 * f) or 0
         local pad = 10 * f
         local sx = hasStepper and (x + pad + bw + gap) or (x + 16 * f)
         local stw = hasStepper and math.max(60 * f, tw - 2 * (pad + bw + gap)) or math.max(60 * f, tw - 32 * f)
-        local sy = y + 2 * f + 34 * f
-        local trackH = 24 * f
+        local sy = y + 2 * f + 40 * f
+        local trackH = 26 * f
         pcall(function()
             local sl = NewUMGObj("/Script/UMG.Slider", LM.root)
             if not sl then return end
             local VIS = GetVisEnum()
             local initNorm = (v - mn) / denom
-            local ks = 20 * f
+            local ks = 24 * f
             local knobY = sy + (trackH - ks) * 0.5
             local function knobX(nv) return sx + math.max(0, math.min(1, nv)) * math.max(0, stw - ks) end
             local knob = LM.Img("ui_knob", knobX(initNorm), knobY, ks, ks, LM.C.knob, 11, LM.content)
@@ -18708,7 +18711,7 @@ do
             end
             LM.content[#LM.content + 1] = { w = sl, slot = slot }
             if hasStepper then
-                local bh = 22 * f
+                local bh = 26 * f
                 local by = sy + (trackH - bh) * 0.5
                 local function stepBy(delta)
                     local cur = getv()
@@ -18721,7 +18724,7 @@ do
                 local function makeStepBtn(bx, glyph, delta)
                     local fill = LM.Rect(bx, by, bw, bh, LM.C.tabBg, 9, LM.content)
                     LM.Rect(bx + 4 * f, by + bh - 1.5 * f, bw - 8 * f, 1.5 * f, LM.C.accent, 10, LM.content)
-                    local tx = LM.Text(glyph, bx + bw * 0.5, by + bh * 0.5 - 1 * f, 18 * f, LM.C.cyan, 0.5, 0.5, 11, LM.content)
+                    local tx = LM.Text(glyph, bx + bw * 0.5, by + bh * 0.5 - 1 * f, 21 * f, LM.C.cyan, 0.5, 0.5, 11, LM.content)
                     LM.Button(bx - 2 * f, by - 3 * f, bw + 4 * f, bh + 6 * f, 12, LM.content,
                         function() stepBy(delta) end,
                         function()
@@ -18743,17 +18746,19 @@ do
     function LM.BuildNav()
         LM.Clear(LM.nav)
         for i, sec in ipairs(LM.Layout) do
-            local y = 164 + (i - 1) * 56
+            local y = 164 + (i - 1) * 62
             local on = (i == LM.sec)
-            local nx, nw, nh = 24, 204, 48
+            local nx, nw, nh = 24, 204, 56
             if on then
+                LM.RoundRect(nx - 1.5, y - 1.5, nw + 3, nh + 3, 12.5, LM.C.accent, 5, LM.nav)
                 LM.Img("ui_active", nx, y, nw, nh, nil, 6, LM.nav)
+                LM.Rect(nx + 7, y + 12, 4.5, nh - 24, {1, 1, 1, 0.95}, 8, LM.nav)
             else
                 LM.Img("ui_nav_bg", nx, y, nw, nh, nil, 6, LM.nav)
             end
-            local ic = LM.Img(sec.icon, nx + 16, y + (nh - 22) * 0.5, 22, 22, on and LM.C.white or LM.C.cyan, 7, LM.nav)
+            local ic = LM.Img(sec.icon, nx + 18, y + (nh - 26) * 0.5, 26, 26, on and LM.C.white or LM.C.cyan, 7, LM.nav)
             local baseC = on and LM.C.white or LM.C.navText
-            local tx = LM.Text(sec.name, nx + 50, y + nh * 0.5, 18.5, baseC, 0, 0.5, 8, LM.nav)
+            local tx = LM.Text(sec.name, nx + 56, y + nh * 0.5, 21, baseC, 0, 0.5, 8, LM.nav)
             LM.Button(nx, y, nw, nh, 10, LM.nav,
                 function()
                     LM.sec = i
@@ -18780,19 +18785,21 @@ do
         LM.Clear(LM.tabs)
         local sec = LM.Layout[LM.sec]
         if not sec then return end
-        LM.Rect(262, 64, 3, 30, LM.C.accent, 5, LM.tabs)
+        local py, ph = 62, 36
+        LM.Rect(262, py, 3, ph, LM.C.accent, 5, LM.tabs)
         local nTabs = #sec.tabs
         local x0 = 276
         local totalW = 792
         local gap = 8
-        local tw = math.min(220, (totalW - (nTabs - 1) * gap) / nTabs)
-        local fsz = (nTabs >= 8 and 13.5) or (nTabs >= 6 and 14.5 or 16)
-        local py, ph = 64, 30
+        local tw = math.min(230, (totalW - (nTabs - 1) * gap) / nTabs)
+        local fsz = (nTabs >= 8 and 15.5) or (nTabs >= 6 and 16.5 or 18)
         for i, tab in ipairs(sec.tabs) do
             local x = x0 + (i - 1) * (tw + gap)
             local on = (i == LM.tab)
             if on then
-                LM.Img("ui_active", x, py, tw, ph, nil, 5, LM.tabs)
+                LM.RoundRect(x - 1.5, py - 1.5, tw + 3, ph + 3, 11.5, LM.C.accent, 5, LM.tabs)
+                LM.Img("ui_active", x, py, tw, ph, nil, 6, LM.tabs)
+                LM.Rect(x + tw * 0.25, py + ph - 5, tw * 0.5, 2.5, {1, 1, 1, 0.9}, 8, LM.tabs)
             else
                 LM.RoundRect(x, py, tw, ph, 9, LM.C.cardBorder, 5, LM.tabs)
                 LM.RoundRect(x + 1.2, py + 1.2, tw - 2.4, ph - 2.4, 7.8, LM.C.tabBg, 6, LM.tabs)
@@ -19203,7 +19210,7 @@ do
         local rows = LM.Rows()
         local x, y = 280, 116
         local cw = 784
-        local twoCol = (tab.cols == 2)
+        local twoCol = (tab.two == true)
         local rowH = tab.rowH or LM.RowH
 
         if tab.keys[1] == "_home:ui" then
@@ -19211,39 +19218,40 @@ do
             local lx, ly, lw = x, y, 504
             local rx, ry, rw = x + 520, y, 264
             -- Left: quick controls
-            LM.Text("QUICK CONTROLS", lx, ly, 14, LM.C.cyan, 0, 0, 6, LM.content)
-            local yy = ly + 26
+            LM.Rect(lx, ly + 2, 4, 18, LM.C.accent, 6, LM.content)
+            LM.Text("QUICK CONTROLS", lx + 12, ly, 17, LM.C.cyan, 0, 0, 6, LM.content)
+            local yy = ly + 30
             local quick = {
                 { key = "ESP_All", title = "Player ESP" },
                 { key = "WallHackEnabled", title = "Wallhack" },
                 { key = "AimAssistEnabled", title = "Aim Assist" },
                 { key = "MaxFPSEnabled", title = "120 FPS Unlock" },
             }
-            LM.RowCheck(rows["ESP_All"], lx, yy, lw, 1, 44); yy = yy + 44
-            LM.RowSlider(rows["PlayerESPOpacity"], lx, yy, lw, 1); yy = yy + 68
-            LM.RowCheck(rows["WallHackEnabled"], lx, yy, lw, 1, 44); yy = yy + 44
-            LM.RowCheck(rows["AimAssistEnabled"], lx, yy, lw, 1, 44); yy = yy + 44
-            LM.RowCheck(rows["MaxFPSEnabled"], lx, yy, lw, 1, 44); yy = yy + 44
+            LM.RowCheck(rows["ESP_All"], lx, yy, lw, 1, 48); yy = yy + 48
+            LM.RowSlider(rows["PlayerESPOpacity"], lx, yy, lw, 1); yy = yy + 78
+            LM.RowCheck(rows["WallHackEnabled"], lx, yy, lw, 1, 48); yy = yy + 48
+            LM.RowCheck(rows["AimAssistEnabled"], lx, yy, lw, 1, 48); yy = yy + 48
+            LM.RowCheck(rows["MaxFPSEnabled"], lx, yy, lw, 1, 48); yy = yy + 48
             -- Left: page shortcuts
-            local py = yy + 14
-            LM.Rect(lx, py + 3, 3, 14, LM.C.accent, 6, LM.content)
-            LM.Text("PAGES", lx + 11, py, 13, LM.C.cyan, 0, 0, 6, LM.content)
+            local py = yy + 16
+            LM.Rect(lx, py + 2, 4, 18, LM.C.accent, 6, LM.content)
+            LM.Text("PAGES", lx + 12, py, 16, LM.C.cyan, 0, 0, 6, LM.content)
             local navItems = {
                 { sec = "Visuals", title = "Visuals", icon = "ic_eye" },
                 { sec = "Aimbot", title = "Aimbot", icon = "ic_target" },
                 { sec = "Skins", title = "Skins", icon = "ic_memory" },
                 { sec = "Optimizer", title = "Optimizer", icon = "ic_bolt" },
             }
-            local ny, nh = py + 24, 60
+            local ny, nh = py + 30, 70
             local ngap = 10
             local nw = (lw - ngap * 3) / 4
             for i, item in ipairs(navItems) do
                 local bx = lx + (i - 1) * (nw + ngap)
-                LM.RoundRect(bx, ny, nw, nh, 11, LM.C.cardBorder, 5, LM.content)
-                LM.RoundRect(bx + 1.2, ny + 1.2, nw - 2.4, nh - 2.4, 9.8, LM.C.cream, 6, LM.content)
-                LM.RoundRect(bx + 10, ny + 14, 30, 30, 9, LM.C.navOn, 6, LM.content)
-                LM.Img(item.icon, bx + 17, ny + 21, 16, 16, LM.C.cyan, 7, LM.content)
-                LM.Text(item.title, bx + 48, ny + nh * 0.5, 15.5, LM.C.title, 0, 0.5, 7, LM.content)
+                LM.RoundRect(bx, ny, nw, nh, 12, LM.C.cardBorder, 5, LM.content)
+                LM.RoundRect(bx + 1.2, ny + 1.2, nw - 2.4, nh - 2.4, 10.8, LM.C.cream, 6, LM.content)
+                LM.RoundRect(bx + (nw - 36) * 0.5, ny + 9, 36, 36, 10, LM.C.navOn, 6, LM.content)
+                LM.Img(item.icon, bx + (nw - 22) * 0.5, ny + 16, 22, 22, LM.C.cyan, 7, LM.content)
+                LM.Text(item.title, bx + nw * 0.5, ny + nh - 14, 16, LM.C.title, 0.5, 0.5, 7, LM.content)
                 LM.Button(bx, ny, nw, nh, 10, LM.content, function()
                     for si, ssec in ipairs(LM.Layout) do
                         if ssec.name == item.sec then
@@ -19259,44 +19267,54 @@ do
             end
             -- Right: camera FOV + artwork
             LM.RowSlider(rows["iPadViewFOV"], rx, ry, rw, 1)
-            local ay, ah = ry + 78, 382
+            local ay, ah = ry + 90, 374
             LM.Img("ui_art", rx, ay, rw, ah, nil, 5, LM.content)
-            LM.Img("ic_sparkle", rx + rw - 38, ay + 16, 22, 22, LM.C.gold, 7, LM.content)
-            LM.RoundRect(rx + 68, ay + 40, 128, 128, 64, LM.C.accentDeep, 6, LM.content)
-            LM.RoundRect(rx + 72, ay + 44, 120, 120, 60, LM.C.side, 6, LM.content)
-            local artLogo = LM.Img("ui_logo", rx + 88, ay + 60, 88, 88, nil, 7, LM.content)
+            LM.Img("ic_sparkle", rx + rw - 40, ay + 14, 24, 24, LM.C.gold, 7, LM.content)
+            LM.RoundRect(rx + 64, ay + 34, 136, 136, 68, LM.C.accentDeep, 6, LM.content)
+            LM.RoundRect(rx + 68, ay + 38, 128, 128, 64, LM.C.side, 6, LM.content)
+            local artLogo = LM.Img("ui_logo", rx + 86, ay + 56, 92, 92, nil, 7, LM.content)
             if artLogo and _G.ZakRegisterLogoItem then _G.ZakRegisterLogoItem(artLogo) end
-            LM.Text("ZakPubgSkin", rx + rw * 0.5, ay + 190, 20, LM.C.title, 0.5, 0.5, 7, LM.content)
-            LM.Text("@Zakarya_OP", rx + rw * 0.5, ay + 216, 12, LM.C.cyan, 0.5, 0.5, 7, LM.content)
-            local pillW, pillH = 150, 28
-            LM.Img("ui_pill", rx + (rw - pillW) * 0.5, ay + 240, pillW, pillH, nil, 6, LM.content)
-            LM.Text("PREMIUM PANEL", rx + rw * 0.5, ay + 254, 11.5, LM.C.white, 0.5, 0.5, 7, LM.content)
-            LM.Text("SAFE  •  FAST  •  STABLE", rx + rw * 0.5, ay + 300, 10.5, LM.C.muted, 0.5, 0.5, 7, LM.content)
-            LM.Text("v4.2.2", rx + rw * 0.5, ay + 326, 11, LM.C.tabText, 0.5, 0.5, 7, LM.content)
+            LM.Text("ZakPubgSkin", rx + rw * 0.5, ay + 192, 22, LM.C.title, 0.5, 0.5, 7, LM.content)
+            LM.Text("@Zakarya_OP", rx + rw * 0.5, ay + 220, 13.5, LM.C.cyan, 0.5, 0.5, 7, LM.content)
+            local pillW, pillH = 168, 32
+            LM.Img("ui_pill", rx + (rw - pillW) * 0.5, ay + 242, pillW, pillH, nil, 6, LM.content)
+            LM.Text("PREMIUM PANEL", rx + rw * 0.5, ay + 258, 13, LM.C.white, 0.5, 0.5, 7, LM.content)
+            LM.Text("SAFE  \226\128\162  FAST  \226\128\162  STABLE", rx + rw * 0.5, ay + 302, 11.5, LM.C.muted, 0.5, 0.5, 7, LM.content)
+            LM.Text("v4.2.2", rx + rw * 0.5, ay + 328, 12, LM.C.tabText, 0.5, 0.5, 7, LM.content)
             return
         end
 
         local need = 0
-        local sliderCount = 0
+        local pairSlot = 0
         for _, key in ipairs(tab.keys) do
             local R = rows[key]
             if key:sub(1, 7) == "_title:" then
+                if pairSlot == 1 then pairSlot = 0 end
                 need = need + LM.TitleH
             elseif key:sub(1, 7) == "_rules:" then
+                if pairSlot == 1 then pairSlot = 0 end
                 need = need + 4 + #LM.Rules * LM.RuleRowH
             elseif key:sub(1, 10) == "_btn_pair:" or key:sub(1, 10) == "_btn_skin:" then
+                if pairSlot == 1 then pairSlot = 0 end
                 need = need + rowH + 14
             elseif key == "_skin_finder:ui" then
+                if pairSlot == 1 then pairSlot = 0 end
                 need = need + 455
-            elseif R and R.Type == "slider" then
-                if twoCol then
-                    sliderCount = sliderCount + 1
-                    if sliderCount % 2 == 1 then need = need + LM.SliderH end
-                else
-                    need = need + LM.SliderH
-                end
-            elseif R then
+            elseif R and R.Type == "drop" then
+                if pairSlot == 1 then pairSlot = 0 end
                 need = need + rowH
+            elseif R then
+                local h = (R.Type == "slider") and LM.SliderH or rowH
+                if twoCol then
+                    if pairSlot == 0 then
+                        pairSlot = 1
+                        need = need + h
+                    else
+                        pairSlot = 0
+                    end
+                else
+                    need = need + h
+                end
             end
         end
 
@@ -19307,18 +19325,39 @@ do
 
         local first = true
         local colSlot = 0
-        local sliderRowY = y
+        local lineY, lineH = y, 0
 
         local function flushSliders()
             if twoCol and colSlot > 0 then
-                y = sliderRowY + LM.SliderH * f
+                y = lineY + lineH
                 colSlot = 0
+                lineH = 0
+            end
+        end
+
+        local function placeRow(rowHeight, drawFn)
+            if twoCol then
+                if colSlot == 0 then
+                    lineY = y
+                    lineH = rowHeight
+                    drawFn(x, lineY, 384)
+                    colSlot = 1
+                else
+                    drawFn(x + 400, lineY, 384)
+                    if rowHeight > lineH then lineH = rowHeight end
+                    y = lineY + lineH
+                    colSlot = 0
+                    lineH = 0
+                end
+            else
+                drawFn(x, y, cw)
+                y = y + rowHeight
             end
         end
 
         local function makeActionPill(px, py, pw, ph, rh, id, label)
             local pill = LM.Img("ui_pill", px, py + (rh - ph) * 0.5, pw, ph, nil, 5, LM.content)
-            local lbl = LM.Text(label, px + pw * 0.5, py + rh * 0.5, 17 * f, LM.C.white, 0.5, 0.5, 6, LM.content)
+            local lbl = LM.Text(label, px + pw * 0.5, py + rh * 0.5, 19 * f, LM.C.white, 0.5, 0.5, 6, LM.content)
             local function setPressed(p)
                 local sc = p and 0.93 or 1.0
                 pcall(function()
@@ -19351,8 +19390,8 @@ do
                 flushSliders()
                 local titleStr = key:sub(8)
                 y = y + (first and 0 or 8) * f
-                LM.Rect(x, y + 2 * f, 4 * f, 16 * f, LM.C.accent, 6, LM.content)
-                LM.Text(string.upper(titleStr), x + 12 * f, y + 2 * f, 15 * f, LM.C.cyan, 0, 0, 6, LM.content)
+                LM.Rect(x, y + 2 * f, 5 * f, 20 * f, LM.C.accent, 6, LM.content)
+                LM.Text(string.upper(titleStr), x + 14 * f, y + 2 * f, 18 * f, LM.C.cyan, 0, 0, 6, LM.content)
                 y = y + (LM.TitleH - 2) * f
             elseif key:sub(1, 7) == "_rules:" then
                 flushSliders()
@@ -19382,7 +19421,7 @@ do
                     local by = y + (rh - ph) * 0.5
                     LM.RoundRect(x, by, pw, ph, 12, LM.C.accentDeep, 5, LM.content)
                     LM.RoundRect(x + 1.2, by + 1.2, pw - 2.4, ph - 2.4, 10.8, LM.C.accent, 6, LM.content)
-                    LM.Text(llbl or "Search Skin", x + pw * 0.5, y + rh * 0.5, 17 * f, LM.C.white, 0.5, 0.5, 7, LM.content)
+                    LM.Text(llbl or "Search Skin", x + pw * 0.5, y + rh * 0.5, 19 * f, LM.C.white, 0.5, 0.5, 7, LM.content)
                     LM.Button(x, by, pw, ph, 10, LM.content, function()
                         LM.tab = 2
                         LM.BuildTabs()
@@ -19392,7 +19431,7 @@ do
                     LM.RoundRect(rx2, by, pw, ph, 12, LM.C.cardBorder, 5, LM.content)
                     LM.RoundRect(rx2 + 1.2, by + 1.2, pw - 2.4, ph - 2.4, 10.8, LM.C.cream, 6, LM.content)
                     LM.Rect(rx2 + 12 * f, by + 10 * f, 3 * f, ph - 20 * f, LM.C.gold, 7, LM.content)
-                    LM.Text(rlbl or "Reset Skins", rx2 + pw * 0.5, y + rh * 0.5, 17 * f, LM.C.title, 0.5, 0.5, 7, LM.content)
+                    LM.Text(rlbl or "Reset Skins", rx2 + pw * 0.5, y + rh * 0.5, 19 * f, LM.C.title, 0.5, 0.5, 7, LM.content)
                     LM.Button(rx2, by, pw, ph, 10, LM.content, function()
                         local ctd = _G._SXEnsureSkinDefaults and _G._SXEnsureSkinDefaults() or nil
                         if ctd then for k in pairs(ctd) do ctd[k] = 1 end end
@@ -19409,28 +19448,17 @@ do
                 y = LM.RenderSkinFinder(x, y, f)
             elseif R then
                 if R.Type == "slider" then
-                    if twoCol then
-                        if colSlot == 0 then
-                            sliderRowY = y
-                            LM.RowSlider(R, x, sliderRowY, 384, f)
-                            colSlot = 1
-                        else
-                            LM.RowSlider(R, x + 400, sliderRowY, 384, f)
-                            y = sliderRowY + LM.SliderH * f
-                            colSlot = 0
-                        end
-                    else
-                        LM.RowSlider(R, x, y, cw, f)
-                        y = y + LM.SliderH * f
-                    end
+                    placeRow(LM.SliderH * f, function(px, py, pw)
+                        LM.RowSlider(R, px, py, pw, f)
+                    end)
                 elseif R.Type == "drop" then
                     flushSliders()
                     LM.RowDrop(R, x, y, cw, f, rowH)
                     y = y + rowH * f
                 else
-                    flushSliders()
-                    LM.RowCheck(R, x, y, cw, f, rowH)
-                    y = y + rowH * f
+                    placeRow(rowH * f, function(px, py, pw)
+                        LM.RowCheck(R, px, py, pw, f, rowH)
+                    end)
                 end
             end
             first = false
@@ -19445,7 +19473,7 @@ do
         local canvas = _G.MWHud.canvas
         if not canvas or not Valid(canvas) then return false end
         local W, H = _G.MWHud.GetViewportSize(pc)
-        local k = math.min(H * 0.75 / 678, W * 0.73 / 1104)
+        local k = math.min(H * 0.86 / 678, W * 0.82 / 1104)
         LM.k = k
         local mw, mh = 1104 * k, 678 * k
         local root = NewUMGObj("/Script/UMG.CanvasPanel", canvas)
@@ -19471,32 +19499,20 @@ do
         LM.Img("ui_win_bg", 0, 0, 1104, 678, nil, 2, LM.items)
         LM.Button(0, 0, 1104, 678, 3, LM.items, function() end)
         -- Header brand
-        local hlogo = LM.Img("ui_logo", 266, 14, 38, 38, nil, 8, LM.items)
+        local hlogo = LM.Img("ui_logo", 266, 12, 42, 42, nil, 8, LM.items)
         if hlogo and _G.ZakRegisterLogoItem then _G.ZakRegisterLogoItem(hlogo) end
-        LM.Text("ZakPubgSkin", 314, 13, 22, LM.C.title, 0, 0, 8, LM.items)
-        LM.Text("@Zakarya_OP  •  PREMIUM PANEL", 315, 41, 11, LM.C.cyan, 0, 0, 8, LM.items)
+        LM.Text("ZakPubgSkin", 316, 11, 25, LM.C.title, 0, 0, 8, LM.items)
+        LM.Text("@Zakarya_OP  •  PREMIUM PANEL", 317, 42, 13, LM.C.cyan, 0, 0, 8, LM.items)
         -- Online status
-        LM.RoundRect(700, 21, 102, 28, 14, LM.C.cardBorder, 6, LM.items)
-        LM.RoundRect(701.5, 22.5, 99, 25, 12.5, LM.C.cream, 7, LM.items)
-        LM.Img("ui_knob", 712, 30, 11, 11, {0.28, 0.95, 0.45, 1}, 8, LM.items)
-        LM.Text("Online", 730, 35, 12, LM.C.rowText, 0, 0.5, 8, LM.items)
-        -- Hamburger
-        for i = 0, 2 do
-            LM.Rect(858, 27 + i * 6, 18, 2, LM.C.cyan, 8, LM.items)
-        end
-        -- Minimize
-        LM.RoundRect(902, 20, 34, 34, 10, LM.C.cardBorder, 6, LM.items)
-        LM.RoundRect(903.5, 21.5, 31, 31, 8.5, LM.C.cream, 7, LM.items)
-        LM.Rect(911, 35, 16, 2, LM.C.cyan, 8, LM.items)
-        LM.Button(902, 20, 34, 34, 12, LM.items, function()
-            pcall(function() if _G.FpsButton then _G.FpsButton.open = false end end)
-            LM.SetOpen(false, pc)
-        end)
-        -- Close
-        LM.RoundRect(948, 20, 34, 34, 10, LM.C.cardBorder, 6, LM.items)
-        LM.RoundRect(949.5, 21.5, 31, 31, 8.5, LM.C.cream, 7, LM.items)
-        LM.Img("ui_close", 957, 29, 16, 16, nil, 8, LM.items)
-        LM.Button(948, 20, 34, 34, 12, LM.items, function()
+        LM.RoundRect(884, 20, 112, 30, 15, LM.C.cardBorder, 6, LM.items)
+        LM.RoundRect(885.5, 21.5, 109, 27, 13.5, LM.C.cream, 7, LM.items)
+        LM.Img("ui_knob", 897, 29, 12, 12, {0.28, 0.95, 0.45, 1}, 8, LM.items)
+        LM.Text("Online", 916, 35, 14, LM.C.rowText, 0, 0.5, 8, LM.items)
+        -- Close (single, top-right)
+        LM.RoundRect(1038, 14, 44, 44, 12, LM.C.accent, 6, LM.items)
+        LM.RoundRect(1039.5, 15.5, 41, 41, 10.5, LM.C.cream, 7, LM.items)
+        LM.Img("ui_close", 1049, 25, 22, 22, nil, 8, LM.items)
+        LM.Button(1034, 10, 52, 52, 12, LM.items, function()
             pcall(function() if _G.FpsButton then _G.FpsButton.open = false end end)
             LM.SetOpen(false, pc)
         end)
@@ -19510,15 +19526,15 @@ do
         LM.RoundRect(80, 24, 92, 92, 46, LM.C.side, 6, LM.items)
         local logoIt = LM.Img("ui_logo", 84, 28, 84, 84, nil, 7, LM.items)
         if logoIt and _G.ZakRegisterLogoItem then _G.ZakRegisterLogoItem(logoIt) end
-        LM.Text("ZAKPUBGSKIN", 126, 120, 13, LM.C.title, 0.5, 0, 8, LM.items)
-        LM.Text("@Zakarya_OP", 126, 138, 10.5, LM.C.cyan, 0.5, 0, 8, LM.items)
+        LM.Text("ZAKPUBGSKIN", 126, 121, 15, LM.C.title, 0.5, 0, 8, LM.items)
+        LM.Text("@Zakarya_OP", 126, 141, 12, LM.C.cyan, 0.5, 0, 8, LM.items)
         -- Sidebar footer
         LM.RoundRect(24, 590, 204, 64, 12, LM.C.cardBorder, 6, LM.items)
         LM.RoundRect(25.2, 591.2, 201.6, 61.6, 10.8, LM.C.cream, 7, LM.items)
         local footLogo = LM.Img("ui_logo", 34, 602, 24, 24, nil, 8, LM.items)
         if footLogo and _G.ZakRegisterLogoItem then _G.ZakRegisterLogoItem(footLogo) end
-        LM.Text("ZakPubgSkin Team", 64, 614, 12, LM.C.rowText, 0, 0, 8, LM.items)
-        LM.Text("v4.2.2", 64, 632, 10.5, LM.C.muted, 0, 0, 8, LM.items)
+        LM.Text("ZakPubgSkin Team", 64, 612, 14, LM.C.rowText, 0, 0, 8, LM.items)
+        LM.Text("v4.2.2", 64, 633, 12, LM.C.muted, 0, 0, 8, LM.items)
         -- Content card
         LM.RoundRect(250, 108, 840, 492, 20, {0.03, 0.01, 0.07, 0.35}, 2, LM.items)
         LM.RoundRect(258, 100, 828, 496, 19, LM.C.cardBorder, 3, LM.items)
@@ -19528,8 +19544,8 @@ do
         LM.RoundRect(259.2, 605.2, 825.6, 55.6, 12.8, LM.C.cream, 6, LM.items)
         local tgLogo = LM.Img("ui_logo", 274, 615, 32, 32, nil, 8, LM.items)
         if tgLogo and _G.ZakRegisterLogoItem then _G.ZakRegisterLogoItem(tgLogo) end
-        LM.Text("Join Our Telegram", 316, 633, 15, LM.C.title, 0, 0.5, 8, LM.items)
-        LM.Text("@Zakarya_OP", 316, 649, 10.5, LM.C.muted, 0, 0.5, 8, LM.items)
+        LM.Text("Join Our Telegram", 316, 631, 17, LM.C.title, 0, 0.5, 8, LM.items)
+        LM.Text("@Zakarya_OP", 316, 650, 12, LM.C.muted, 0, 0.5, 8, LM.items)
         LM.Text(">", 1060, 633, 18, LM.C.cyan, 1, 0.5, 8, LM.items)
         LM.Button(258, 604, 828, 58, 12, LM.items, function()
             local runtime = rawget(_G, "LunarLoginRuntime")

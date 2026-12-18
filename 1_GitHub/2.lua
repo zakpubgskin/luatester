@@ -17245,6 +17245,18 @@ do
         cw = nil,
         ch = nil,
         scale = nil,
+        posX = nil,
+        posY = nil,
+        pressing = false,
+        moved = false,
+        movedT = 0,
+        dragBaseX = nil,
+        dragBaseY = nil,
+        dragPtrX = nil,
+        dragPtrY = nil,
+        dragMoveT = 0,
+        dragLastPX = nil,
+        dragLastPY = nil,
         PillW = 48,
         FontPt = 13,
         Label = "ZakPubgSkin",
@@ -17269,6 +17281,9 @@ do
         F.donorFontApplied, F.lastFontPx = false, nil
         F.lastText, F.lastColTag = nil, nil
         F.cx, F.cy, F.cw, F.ch, F.scale = nil, nil, nil, nil, nil
+        F.pressing, F.moved, F.movedT, F.dragMoveT = false, false, 0, 0
+        F.dragBaseX, F.dragBaseY, F.dragPtrX, F.dragPtrY = nil, nil, nil, nil
+        F.dragLastPX, F.dragLastPY = nil, nil
     end
 
     function _G.FpsButton.ApplyTextStyle(w, fontPx)
@@ -17299,16 +17314,109 @@ do
         return usedDonor
     end
 
+    local function _FpsReadPointer(pc)
+        local sx, sy
+        local function grab(...)
+            if sx then return end
+            local nums, vecX, vecY = {}, nil, nil
+            for i = 1, 4 do
+                local v = select(i, ...)
+                local tv = type(v)
+                if tv == "number" then
+                    nums[#nums + 1] = v
+                elseif v ~= nil and tv ~= "boolean" and tv ~= "string" then
+                    local okx, vx = pcall(function() return v.X end)
+                    if not (okx and type(vx) == "number") then okx, vx = pcall(function() return v.x end) end
+                    local oky, vy = pcall(function() return v.Y end)
+                    if not (oky and type(vy) == "number") then oky, vy = pcall(function() return v.y end) end
+                    if okx and oky and type(vx) == "number" and type(vy) == "number" then
+                        vecX, vecY = vx, vy
+                    end
+                end
+            end
+            if vecX and vecY then
+                sx, sy = vecX, vecY
+            elseif #nums >= 2 then
+                sx, sy = nums[1], nums[2]
+            end
+            if sx == 0 and sy == 0 then sx, sy = nil, nil end
+        end
+        local function try(fn)
+            if sx then return true end
+            local ok, a, b, c, d = pcall(fn)
+            if ok then grab(a, b, c, d) end
+            return sx ~= nil
+        end
+        if pc then
+            try(function() return pc:GetMousePosition() end)
+        end
+        try(function()
+            local WLL = rawget(_G, "WidgetLayoutLibrary") or import("WidgetLayoutLibrary")
+            return WLL.GetMousePosition(pc)
+        end)
+        try(function()
+            local WBL = rawget(_G, "WidgetBlueprintLibrary") or import("WidgetBlueprintLibrary")
+            return WBL.GetMousePositionOnViewport(pc)
+        end)
+        try(function()
+            local WBL = rawget(_G, "WidgetBlueprintLibrary") or import("WidgetBlueprintLibrary")
+            return WBL.GetMousePositionOnPlatform()
+        end)
+        try(function()
+            local SBL = rawget(_G, "SlateBlueprintLibrary") or import("SlateBlueprintLibrary")
+            return SBL.GetMousePosition(pc)
+        end)
+        if not sx then return nil end
+        local hud = _G.MWHud
+        if hud and hud.ScreenToCanvas then
+            local ok, cx, cy = pcall(hud.ScreenToCanvas, pc, sx, sy)
+            if ok and type(cx) == "number" and type(cy) == "number" then return cx, cy end
+        end
+        return sx, sy
+    end
+
     function _G.FpsButton.PillRect(pc)
         local hud = _G.MWHud
-        if not hud.canvas or not Valid(hud.canvas) then return nil end
+        if not hud or not hud.canvas or not Valid(hud.canvas) then return nil end
+        local F = _G.FpsButton
         local vw, vh = hud.GetViewportSize(pc)
-        local cx = hud.ScreenCenterCanvas(pc)
-        if not cx or cx < 100 then cx = vw * 0.5 end
-        local size = math.max(46, math.min(64, vh * 0.058))
-        local y0 = math.max(18, math.min(38, vh * 0.03))
-        local sc = math.max(0.8, size / 48)
-        return cx - size * 0.5, y0, size, size, sc
+        vw = tonumber(vw) or 1920
+        vh = tonumber(vh) or 1080
+        if vw < 200 then vw = 1920 end
+        if vh < 120 then vh = 1080 end
+        local size = math.max(72, math.min(112, vh * 0.10))
+        local sc = math.max(0.9, size / 48)
+        local padX = math.max(10, math.min(28, vw * 0.012))
+        local padY = math.max(10, math.min(28, vh * 0.012))
+        local x0 = tonumber(F.posX) or math.max(28, vw * 0.025)
+        local y0 = tonumber(F.posY) or math.max(110, vh * 0.30)
+        x0 = math.max(padX, math.min(vw - size - padX, x0))
+        y0 = math.max(padY, math.min(vh - size - padY, y0))
+        F.posX, F.posY = x0, y0
+        return x0, y0, size, size, sc
+    end
+
+    function _G.FpsButton.MoveTo(x0, y0, w, h, scale)
+        local F = _G.FpsButton
+        w = w or F.cw or 72
+        h = h or F.ch or w
+        scale = scale or F.scale or math.max(0.9, w / 48)
+        F.cx, F.cy, F.cw, F.ch, F.scale = x0, y0, w, h, scale
+        if F.pill and F.pill.slot then
+            pcall(function()
+                F.pill.slot:SetPosition(MakeV2(x0, y0))
+                F.pill.slot:SetSize(MakeV2(w, h))
+            end)
+        end
+        if F.txtSlot then
+            pcall(function() F.txtSlot:SetPosition(MakeV2(x0 + w + 6 * scale, y0 + h * 0.5)) end)
+        end
+        if F.btnSlot then
+            pcall(function()
+                F.btnSlot:SetPosition(MakeV2(x0 - 6 * scale, y0 - 6 * scale))
+                F.btnSlot:SetSize(MakeV2(w + 12 * scale, h + 12 * scale))
+            end)
+        end
     end
 
     function _G.FpsButton.SyncCounter()
@@ -17398,9 +17506,18 @@ do
             pcall(function() btn.IsFocusable = false end)
             if btn.OnClicked and btn.OnClicked.Add then
                 btn.OnClicked:Add(function()
+                    F.pressing = false
+                    if F.moved then
+                        F.moved = false
+                        return
+                    end
+                    F.moved = false
+                    F.movedT = 0
                     F.open = not F.open
                     pcall(function()
-                        if _G.MWMenu then _G.MWMenu.SetOpen(F.open, GetActivePlayerController() or pc) end
+                        local curPC = pc
+                        pcall(function() curPC = GetActivePlayerController() or pc end)
+                        if _G.MWMenu then _G.MWMenu.SetOpen(F.open, curPC) end
                     end)
                 end)
             end
@@ -17413,8 +17530,8 @@ do
             local slot = canvas:AddChildToCanvas(btn)
             if slot then
                 pcall(function() slot:SetAutoSize(false) end)
-                pcall(function() slot:SetPosition(MakeV2(x0 - 4 * scale, y0 - 4 * scale)) end)
-                pcall(function() slot:SetSize(MakeV2(w + 8 * scale, h + 8 * scale)) end)
+                pcall(function() slot:SetPosition(MakeV2(x0 - 6 * scale, y0 - 6 * scale)) end)
+                pcall(function() slot:SetSize(MakeV2(w + 12 * scale, h + 12 * scale)) end)
                 pcall(function() slot:SetZOrder(1000) end)
             end
             pcall(function() btn:SetWidgetVisibility(VIS.Visible) end)
@@ -17431,6 +17548,17 @@ do
 
     function _G.FpsButton.Press(p)
         local F = _G.FpsButton
+        if p then
+            F.pressing = true
+            F.moved = false
+            F.movedT = 0
+            F.dragBaseX, F.dragBaseY = F.cx, F.cy
+            F.dragPtrX, F.dragPtrY = nil, nil
+            F.dragMoveT, F.dragLastPX, F.dragLastPY = _G.RealNow(), nil, nil
+        else
+            F.pressing = false
+            if F.moved then F.movedT = _G.RealNow() end
+        end
         local sc = p and 1.07 or 1.0
         local function sc1(w, px, py)
             pcall(function()
@@ -17460,23 +17588,56 @@ do
         if not F.Create(pc) then return end
         F.SyncCounter()
         local now = _G.RealNow()
+        if F.pressing then
+            local px, py = _FpsReadPointer(pc)
+            if px and py and F.cx then
+                if not F.dragPtrX then
+                    F.dragPtrX, F.dragPtrY = px, py
+                    F.dragBaseX, F.dragBaseY = F.cx, F.cy
+                    F.dragLastPX, F.dragLastPY = px, py
+                    F.dragMoveT = now
+                else
+                    local dx, dy = px - F.dragPtrX, py - F.dragPtrY
+                    if not F.moved and (math.abs(dx) > 10 or math.abs(dy) > 10) then
+                        F.moved = true
+                        F.dragMoveT = now
+                    end
+                    if F.moved then
+                        F.movedT = now
+                        if not F.dragLastPX or math.abs(px - F.dragLastPX) + math.abs(py - F.dragLastPY) > 0.4 then
+                            F.dragMoveT = now
+                            F.dragLastPX, F.dragLastPY = px, py
+                        end
+                        local vw, vh = _G.MWHud.GetViewportSize(pc)
+                        vw = tonumber(vw) or 1920
+                        vh = tonumber(vh) or 1080
+                        local w, h = F.cw or 72, F.ch or 72
+                        local pad = math.max(4, math.min(14, w * 0.12))
+                        local nx = math.max(pad, math.min(vw - w - pad, F.dragBaseX + dx))
+                        local ny = math.max(pad, math.min(vh - h - pad, F.dragBaseY + dy))
+                        F.posX, F.posY = nx, ny
+                        if math.abs(nx - (F.cx or -9999)) > 0.01 or math.abs(ny - (F.cy or -9999)) > 0.01 then
+                            F.MoveTo(nx, ny, w, h, F.scale)
+                        end
+                        -- Safety: if release event never arrives, stop dragging after holding still.
+                        if (now - (F.dragMoveT or now)) > 1.0 then
+                            F.pressing = false
+                            F.movedT = now
+                        end
+                    end
+                end
+            end
+        end
         if now - (F.t or 0) >= 0.5 then
             F.t = now
             local x0, y0, w, h, scale = F.PillRect(pc)
-            if x0 and (math.abs(x0 - F.cx) > 0.5 or math.abs(y0 - F.cy) > 0.5 or math.abs(h - F.ch) > 0.5) then
-                F.cx, F.cy, F.cw, F.ch, F.scale = x0, y0, w, h, scale
-                pcall(function() F.pill.slot:SetPosition(MakeV2(x0, y0)); F.pill.slot:SetSize(MakeV2(w, h)) end)
-                local tx0, ty0 = x0 + w + 6 * scale, y0 + h * 0.5
-                pcall(function() F.txtSlot:SetPosition(MakeV2(tx0, ty0)) end)
+            if x0 and (math.abs(x0 - (F.cx or -9999)) > 0.5 or math.abs(y0 - (F.cy or -9999)) > 0.5 or math.abs(w - (F.cw or 0)) > 0.5 or math.abs(scale - (F.scale or 0)) > 0.01) then
+                F.MoveTo(x0, y0, w, h, scale)
                 local fontPx = math.max(10, math.floor((F.FontPt or 13) * scale + 0.5))
                 if fontPx ~= F.lastFontPx or not F.donorFontApplied then
                     F.donorFontApplied = F.ApplyTextStyle(F.txt, fontPx)
                     F.lastFontPx = fontPx
                 end
-                pcall(function()
-                    F.btnSlot:SetPosition(MakeV2(x0 - 4 * scale, y0 - 4 * scale))
-                    F.btnSlot:SetSize(MakeV2(w + 8 * scale, h + 8 * scale))
-                end)
             elseif not F.donorFontApplied and _G.HasDistanceTypeface and _G.HasDistanceTypeface() then
                 local fontPx = F.lastFontPx or math.max(10, math.floor((F.FontPt or 13) * (F.scale or 1) + 0.5))
                 F.donorFontApplied = F.ApplyTextStyle(F.txt, fontPx)
@@ -19405,9 +19566,9 @@ do
         local rs = nil
         pcall(function() rs = canvas:AddChildToCanvas(root) end)
         local cx, cy = _G.MWHud.ScreenCenterCanvas(pc)
-        local _, py0, _, ph0 = _G.FpsButton.PillRect(pc)
-        local safeTop = (py0 or 30) + (ph0 or 48) + 12
+        local safeTop = 24
         if (cy - mh * 0.5) < safeTop then cy = safeTop + mh * 0.5 end
+        if (cy + mh * 0.5) > (H - 16) then cy = H - 16 - mh * 0.5 end
         if rs then
             pcall(function()
                 rs:SetAutoSize(false)

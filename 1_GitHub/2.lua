@@ -17257,6 +17257,11 @@ do
         dragMoveT = 0,
         dragLastPX = nil,
         dragLastPY = nil,
+        vw = 1920,
+        vh = 1080,
+        txtMode = nil,
+        txtX = nil,
+        txtY = nil,
         PillW = 48,
         FontPt = 13,
         Label = "ZakPubgSkin",
@@ -17284,6 +17289,7 @@ do
         F.pressing, F.moved, F.movedT, F.dragMoveT = false, false, 0, 0
         F.dragBaseX, F.dragBaseY, F.dragPtrX, F.dragPtrY = nil, nil, nil, nil
         F.dragLastPX, F.dragLastPY = nil, nil
+        F.txtMode, F.txtX, F.txtY = nil, nil, nil
     end
 
     function _G.FpsButton.ApplyTextStyle(w, fontPx)
@@ -17388,12 +17394,56 @@ do
         local sc = math.max(0.9, size / 48)
         local padX = math.max(10, math.min(28, vw * 0.012))
         local padY = math.max(10, math.min(28, vh * 0.012))
-        local x0 = tonumber(F.posX) or math.max(28, vw * 0.025)
+        -- Reserve room on the left of the badge for the ESP counter (PLAYER | BOT).
+        local x0 = tonumber(F.posX) or math.max(320, math.min(480, vw * 0.18))
         local y0 = tonumber(F.posY) or math.max(110, vh * 0.30)
         x0 = math.max(padX, math.min(vw - size - padX, x0))
         y0 = math.max(padY, math.min(vh - size - padY, y0))
         F.posX, F.posY = x0, y0
+        F.vw, F.vh = vw, vh
         return x0, y0, size, size, sc
+    end
+
+    function _G.FpsButton.LayoutCounter()
+        local F = _G.FpsButton
+        if not (F.txtSlot and F.cx and F.cy) then return end
+        local scale = F.scale or 1
+        local w, h = F.cw or 72, F.ch or 72
+        local vw, vh = F.vw or 1920, F.vh or 1080
+        local fontPx = F.lastFontPx or math.max(10, math.floor((F.FontPt or 13) * scale + 0.5))
+        local text = tostring(F.lastText or "")
+        local pad = math.max(8, math.min(18, vh * 0.012))
+        local gap = math.max(8, 6 * scale)
+        local estW = math.floor(#text * fontPx * 0.62 + 0.5)
+        local x0, y0 = F.cx, F.cy
+        local px, py, ax, ay, mode
+        -- Preferred: left side of the badge, right-aligned text ending just before the badge.
+        if (x0 - gap - estW) >= pad then
+            px, py, ax, ay, mode = x0 - gap, y0 + h * 0.5, 1, 0.5, "left"
+        else
+            -- Badge dragged too close to the left edge: put counter under (or above) it.
+            local bx = math.max(pad, math.min(vw - estW - pad, x0))
+            local belowY = y0 + h + gap * 0.55
+            local aboveY = y0 - gap * 0.55
+            if (belowY + fontPx) <= (vh - pad) then
+                px, py, ax, ay, mode = bx, belowY, 0, 0, "below"
+            elseif (aboveY - fontPx) >= pad then
+                px, py, ax, ay, mode = bx, aboveY, 0, 1, "above"
+            else
+                local rx = x0 + w + gap
+                if (rx + estW) <= (vw - pad) then
+                    px, py, ax, ay, mode = rx, y0 + h * 0.5, 0, 0.5, "right"
+                else
+                    local fx = math.max(pad, vw - estW - pad)
+                    px, py, ax, ay, mode = fx, y0 + h * 0.5, 0, 0.5, "onscreen"
+                end
+            end
+        end
+        F.txtMode, F.txtX, F.txtY = mode, px, py
+        pcall(function()
+            F.txtSlot:SetPosition(MakeV2(px, py))
+            F.txtSlot:SetAlignment(MakeV2(ax, ay))
+        end)
     end
 
     function _G.FpsButton.MoveTo(x0, y0, w, h, scale)
@@ -17408,9 +17458,7 @@ do
                 F.pill.slot:SetSize(MakeV2(w, h))
             end)
         end
-        if F.txtSlot then
-            pcall(function() F.txtSlot:SetPosition(MakeV2(x0 + w + 6 * scale, y0 + h * 0.5)) end)
-        end
+        if F.LayoutCounter then F.LayoutCounter() end
         if F.btnSlot then
             pcall(function()
                 F.btnSlot:SetPosition(MakeV2(x0 - 6 * scale, y0 - 6 * scale))
@@ -17443,6 +17491,7 @@ do
         if wantText ~= F.lastText then
             F.lastText = wantText
             pcall(function() F.txt:SetText(wantText) end)
+            if F.LayoutCounter then F.LayoutCounter() end
         end
         if colTag ~= F.lastColTag then
             F.lastColTag = colTag
@@ -17467,7 +17516,7 @@ do
         local VIS = GetVisEnum()
         pcall(function() F.pill.w:SetWidgetVisibility(VIS.HitTestInvisible) end)
         local fontPx = math.max(10, math.floor((F.FontPt or 13) * scale + 0.5))
-        local tx0, ty0 = x0 + w + 6 * scale, y0 + h * 0.5
+        local tx0, ty0 = x0 - 8 * scale, y0 + h * 0.5
         local mainW = NewUMGObj("/Script/UMG.TextBlock", canvas)
         if not mainW then F.Reset(); return false end
         pcall(function() mainW:SetText("") end)
@@ -17482,7 +17531,7 @@ do
         if mainSlot then
             pcall(function() mainSlot:SetAutoSize(true) end)
             pcall(function() mainSlot:SetPosition(MakeV2(tx0, ty0)) end)
-            pcall(function() mainSlot:SetAlignment(MakeV2(0, 0.5)) end)
+            pcall(function() mainSlot:SetAlignment(MakeV2(1, 0.5)) end)
             pcall(function() mainSlot:SetZOrder(502) end)
         end
         F.txt = mainW; F.txtSlot = mainSlot
@@ -17611,6 +17660,7 @@ do
                         local vw, vh = _G.MWHud.GetViewportSize(pc)
                         vw = tonumber(vw) or 1920
                         vh = tonumber(vh) or 1080
+                        F.vw, F.vh = vw, vh
                         local w, h = F.cw or 72, F.ch or 72
                         local pad = math.max(4, math.min(14, w * 0.12))
                         local nx = math.max(pad, math.min(vw - w - pad, F.dragBaseX + dx))
@@ -17637,6 +17687,7 @@ do
                 if fontPx ~= F.lastFontPx or not F.donorFontApplied then
                     F.donorFontApplied = F.ApplyTextStyle(F.txt, fontPx)
                     F.lastFontPx = fontPx
+                    if F.LayoutCounter then F.LayoutCounter() end
                 end
             elseif not F.donorFontApplied and _G.HasDistanceTypeface and _G.HasDistanceTypeface() then
                 local fontPx = F.lastFontPx or math.max(10, math.floor((F.FontPt or 13) * (F.scale or 1) + 0.5))
@@ -19884,9 +19935,9 @@ do
         wRound(24, 312, 712, 122, 12, borderCol, 3)
         wRound(25.2, 313.2, 709.6, 119.6, 10.8, boxCol, 4)
         local guides = {
-            "MENU: TAP THE FLOATING ICON (TOP CENTER)",
+            "MENU: TAP THE FLOATING ICON (LEFT SIDE)",
             "OPEN / CLOSE: TAP THE SAME ICON ANYTIME",
-            "COUNTER: SHOWS PLAYER | BOT BESIDE THE ICON",
+            "COUNTER: SHOWS PLAYER | BOT ON THE LEFT OF THE ICON",
         }
         for i, line in ipairs(guides) do
             local ly = 334 + (i - 1) * 30
